@@ -35,6 +35,10 @@ Every page has a thin top bar ABOVE the navbar:
 - Height: 36px, centered, font-size: 11px, letter-spacing: 0.15em
 - This sits above the sticky navbar, not inside it
 
+## AI Chat
+- components/ChatWidget.tsx on every page. Answers come from the demo-chat Cloudflare Worker, whose code is in the mokelumne-comfort-hvac repository under workers/demo-chat
+- After changing the menu, hours, or reservation FAQs in data/, rebuild the chat's facts and redeploy that Worker (see its README)
+
 ## Tech Stack
 - Next.js 14, TypeScript, App Router
 - Tailwind CSS with custom tokens in tailwind.config.ts

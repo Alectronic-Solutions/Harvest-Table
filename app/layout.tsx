@@ -9,6 +9,7 @@ import ScrollProgress from '@/components/ScrollProgress';
 import GrainOverlay from '@/components/GrainOverlay';
 import PageTransition from '@/components/PageTransition';
 import MotionProvider from '@/components/MotionProvider';
+import ChatWidget from '@/components/ChatWidget';
 import MobileReserveBar from '@/components/MobileReserveBar';
 import { CONTACT } from '@/data/restaurant';
 import DemoNotice from './DemoNotice';
@@ -116,6 +117,7 @@ export default function RootLayout({
           <Footer />
           <DemoNotice />
           <MobileReserveBar />
+          <ChatWidget />
         </MotionProvider>
       </body>
     </html>
