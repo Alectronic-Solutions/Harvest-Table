@@ -4,7 +4,7 @@ import { pageUrl } from '@/lib/basePath';
 
 export const metadata: Metadata = {
   title: 'Thank You',
-  description: 'Your message has been received.',
+  description: 'What a guest sees after asking for a table.',
   robots: { index: false, follow: true },
   alternates: { canonical: pageUrl('/thank-you') },
 };
@@ -18,8 +18,8 @@ export default function ThankYouPage() {
           Thank you.
         </h1>
         <p className="mx-auto mt-4 max-w-sm font-sans text-base leading-relaxed text-fog-dark">
-          We will be in touch within 2 hours during business hours. We look
-          forward to having you at the table.
+          This is a demo restaurant, so no table is held. On a working site,
+          the host would confirm within 2 hours.
         </p>
         <Link
           href="/"

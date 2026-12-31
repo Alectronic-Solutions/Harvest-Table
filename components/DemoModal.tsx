@@ -56,11 +56,11 @@ function ThankYouModal({ onClose }: { onClose: () => void }) {
           <div className="mx-auto mb-6 h-0.5 w-12 bg-gold" />
 
           <h2 id="thank-you-modal-title" className="font-display text-4xl font-semibold text-forest">
-            Thank you.
+            That is the whole form.
           </h2>
           <p className="mx-auto mt-4 max-w-xs font-sans text-base leading-relaxed text-fog-dark">
-            We will be in touch within 2 hours during business hours. We look
-            forward to having you at the table.
+            This is a demo restaurant, so nothing was sent and no table is held.
+            On a working site, the host would confirm within 2 hours.
           </p>
 
           <button
@@ -71,9 +71,6 @@ function ThankYouModal({ onClose }: { onClose: () => void }) {
             Close
           </button>
 
-          <p className="mt-4 font-sans text-sm italic text-fog-dark">
-            This is a demo site. No data was sent.
-          </p>
         </m.div>
       </m.div>
     </AnimatePresence>
