@@ -15,7 +15,7 @@ import { ButtonLink, buttonClasses } from '@/components/ui/Button';
 
 function EventsHero() {
   return (
-    <SetTable title="Special dinners" plates={['fivemile', 'oakrow', 'deltaspirit']}>
+    <SetTable title="Special dinners" scene="events">
       <p>A handful each season: in the vineyard, at the pass and around the holidays.</p>
     </SetTable>
   );

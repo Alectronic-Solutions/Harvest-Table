@@ -220,7 +220,7 @@ export default function ReservationsClient() {
 
   return (
     <>
-      <SetTable title="Reserve a table" party>
+      <SetTable title="Reserve a table" scene="party">
         <p>Dinner Tuesday to Saturday, brunch Sunday. Walk-ins are welcome at the bar.</p>
       </SetTable>
 

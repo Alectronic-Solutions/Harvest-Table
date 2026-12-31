@@ -106,7 +106,7 @@ export default function FarmersClient() {
 
   return (
     <>
-      <SetTable title="Who grows your dinner" plates={["sunnyside", "valleygold", "mercier"]}>
+      <SetTable title="Who grows your dinner" scene="farmers">
         <p>
           We buy from {FARMERS.length} farms, ranches and makers, all within 60 miles of our
           kitchen. The average delivery travels {averageMiles} miles.

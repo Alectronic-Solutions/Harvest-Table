@@ -1,31 +1,37 @@
 'use client';
 
-// The top of every inside page: a corner of the table, seen from above. It tips
-// away as you scroll. On the reservations page it sets a place for each guest.
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Plate } from './produce';
+// The top of every inside page: a corner of the table with that page's food on
+// it. The view drops from overhead as you scroll. On the reservations page it is
+// a round table with a place set for each guest. Pictures: public/scenes/set.
+import { useCallback, useEffect, useRef, type ReactNode } from 'react';
+import { SceneFrames, type SceneHandle } from './SceneFrames';
 import css from './table.module.css';
 import { useProgress } from './useProgress';
 
-export default function SetTable({ title, children, plates = [], party = false }: {
+const SHOTS = 10;
+const MOST_GUESTS = 9;
+
+export default function SetTable({ title, children, scene }: {
   title: string;
   children?: ReactNode;
-  /** Farm ids. The first is the big plate in the middle. */
-  plates?: string[];
-  /** Follow the party size picked in the form below. */
-  party?: boolean;
+  /** "party" follows the party size picked in the form below. */
+  scene: 'menu' | 'events' | 'about' | 'contact' | 'farmers' | 'party';
 }) {
   const box = useRef<HTMLElement>(null);
-  useProgress(box);
-  const [guests, setGuests] = useState(party ? 4 : 0);
+  const picture = useRef<SceneHandle>(null);
+  const party = scene === 'party';
+  const onChange = useCallback((p: number) => { if (!party) picture.current?.to(p * (SHOTS - 1)); }, [party]);
+  useProgress(box, onChange);
   useEffect(() => {
     if (!party) return;
-    const onChange = (e: Event) => {
+    const onPick = (e: Event) => {
       const el = e.target as HTMLSelectElement;
-      if (el.name === 'party_size') setGuests(Math.min(9, parseInt(el.value, 10) || 4));
+      if (el.name !== 'party_size') return;
+      const guests = Math.min(MOST_GUESTS, parseInt(el.value, 10) || 4);
+      picture.current?.swap(guests - 1, 0, MOST_GUESTS - 1);
     };
-    document.addEventListener('change', onChange);
-    return () => document.removeEventListener('change', onChange);
+    document.addEventListener('change', onPick);
+    return () => document.removeEventListener('change', onPick);
   }, [party]);
 
   return (
@@ -36,22 +42,7 @@ export default function SetTable({ title, children, plates = [], party = false }
           {children ? <div className="mt-5 max-w-md font-sans text-base leading-relaxed text-linen/90 md:text-lg print:text-ink">{children}</div> : null}
         </div>
       </div>
-      <div className={`${css.corner} print:hidden`} aria-hidden="true">
-        {party ? (
-          <div className={css.round}>
-            {Array.from({ length: guests }, (_, i) => (
-              <div key={i} className={css.seat} style={{ transform: `rotate(${(i * 360) / guests}deg) translateY(-168px)` }}><Plate /></div>
-            ))}
-            <div className={css.middle}><Plate farmId="blueheron" /></div>
-          </div>
-        ) : (
-          <div className={css.square}>
-            <div className={css.cloth} />
-            {plates.map((id, i) => <div key={id} className={css[`p${i}`]}><Plate farmId={id} /></div>)}
-            <svg className={css.cutlery} viewBox="0 0 60 220"><g fill="none" stroke="#d8d3c6" strokeWidth="5" strokeLinecap="round"><path d="M14 210V90M6 20V58C6 74 22 74 22 58V20M14 20V90" /><path d="M46 210V96" /></g><path d="M46 10C58 34 58 78 46 100Z" fill="#d8d3c6" /></svg>
-          </div>
-        )}
-      </div>
+      <SceneFrames key={scene} handle={picture} dir={`set/${scene}`} count={party ? MOST_GUESTS : SHOTS} first={party ? 3 : 0} phoneStep={1} width={960} height={864} className={`${css.corner} print:hidden`} />
     </section>
   );
 }

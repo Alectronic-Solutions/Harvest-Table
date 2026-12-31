@@ -32,7 +32,7 @@ const VALUES = [
 
 function AboutHero() {
   return (
-    <SetTable title="We opened because we were hungry" plates={['meadowlark', 'cobblestone', 'pasturegate']}>
+    <SetTable title="We opened because we were hungry" scene="about">
       <p>Forty seats, a wood-fired oven and {FARMERS.length} farms we know by name.</p>
     </SetTable>
   );

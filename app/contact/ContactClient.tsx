@@ -15,7 +15,7 @@ import { useDemoForm } from '@/components/DemoModal';
 
 function ContactHero() {
   return (
-    <SetTable title="Get in touch" plates={['mercier', 'beeline', 'blueheron']}>
+    <SetTable title="Get in touch" scene="contact">
       <p>Call <a className="underline underline-offset-4" href={PHONE_HREF}>{CONTACT.phone}</a> for tonight. For everything else, write to us below.</p>
     </SetTable>
   );

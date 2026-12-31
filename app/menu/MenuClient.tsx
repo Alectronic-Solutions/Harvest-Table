@@ -17,7 +17,7 @@ import MenuSection from '@/components/menu/MenuSection';
 
 function MenuHero() {
   return (
-    <SetTable title={`The ${CURRENT_SEASON.split(' ')[0].toLowerCase()} menu`} plates={['riverbend', 'foggyhollow', 'sunnyside']}>
+    <SetTable title={`The ${CURRENT_SEASON.split(' ')[0].toLowerCase()} menu`} scene="menu">
       <p>Every dish names the farm it came from. Some are only here while the crop is.</p>
       <p className="mt-3">Updated {MENU_UPDATED}</p>
     </SetTable>

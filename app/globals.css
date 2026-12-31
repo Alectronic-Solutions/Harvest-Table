@@ -193,3 +193,12 @@
     transform: none !important;
   }
 }
+
+/* Rendered 3D scenes: the canvas sits exactly over the first picture and replaces it once a frame is drawn. */
+.scene-frames { position: relative; pointer-events: none; }
+.scene-frames img, .scene-frames canvas { display: block; width: 100%; height: auto; }
+.scene-frames canvas { position: absolute; inset: 0; }
+.scene-frames:has(canvas[data-on]) img { visibility: hidden; }
+
+/* A date field keeps its ring while the keyboard is on its calendar button. */
+input[type='date']:focus { outline: 2px solid var(--color-gold) !important; outline-offset: 2px; }
