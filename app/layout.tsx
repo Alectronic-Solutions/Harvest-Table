@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import dynamic from 'next/dynamic';
-import { Cormorant_Garamond, DM_Mono, DM_Sans } from 'next/font/google';
+import { Cormorant_Garamond, DM_Sans } from 'next/font/google';
 import './globals.css';
 import SeasonalStrip from '@/components/SeasonalStrip';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import ScrollProgress from '@/components/ScrollProgress';
-import GrainOverlay from '@/components/GrainOverlay';
 import PageTransition from '@/components/PageTransition';
 import MotionProvider from '@/components/MotionProvider';
 import ChatWidget from '@/components/ChatWidget';
@@ -15,24 +12,11 @@ import { CONTACT } from '@/data/restaurant';
 import DemoNotice from './DemoNotice';
 import { SITE_URL, asset, pageUrl } from '@/lib/basePath';
 
-// Custom cursor is a purely decorative, client-only effect that runs a
-// persistent rAF loop. Keep it out of the critical initial bundle.
-const CustomCursor = dynamic(() => import('@/components/CustomCursor'), { ssr: false });
-
 // Display face for headings only.
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['300', '400', '600'],
-  style: ['normal', 'italic'],
+  weight: ['600'],
   variable: '--font-cormorant',
-  display: 'swap',
-});
-
-// Mono for prices, labels, and seasonal indicators only.
-const dmMono = DM_Mono({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-dm-mono',
   display: 'swap',
 });
 
@@ -99,16 +83,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${dmMono.variable} ${dmSans.variable}`}
+      className={`${cormorant.variable} ${dmSans.variable}`}
     >
       <body id="top">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         <MotionProvider>
-          <CustomCursor />
-          <GrainOverlay />
-          <ScrollProgress />
           <SeasonalStrip />
           <Navbar />
           <PageTransition>

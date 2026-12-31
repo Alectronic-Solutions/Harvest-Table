@@ -8,9 +8,7 @@
 import Image from 'next/image';
 import { asset } from '@/lib/basePath';
 import { useEffect, useRef, useState } from 'react';
-import { m, useScroll, useTransform } from 'framer-motion';
 import { CONTACT, PHONE_HREF } from '@/data/restaurant';
-import { useIsDesktop } from '@/lib/useIsDesktop';
 import { useDemoForm } from '@/components/DemoModal';
 import { todayISO, useTimeSlots } from '@/lib/useTimeSlots';
 
@@ -35,7 +33,7 @@ function SelectChevron() {
 }
 
 // Shared class strings kept as constants to avoid repetition.
-const labelClass = 'block font-mono text-label uppercase tracking-label text-linen/85';
+const labelClass = 'block font-sans text-base font-medium text-linen/85';
 
 const inputClass =
   'mt-1 min-h-[48px] w-full border-b border-linen/30 bg-transparent py-3 font-sans text-base text-linen placeholder-linen/40 transition-colors duration-200 [color-scheme:dark] focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-forest';
@@ -45,21 +43,14 @@ const selectClass = `${inputClass} cursor-pointer appearance-none pr-6 disabled:
 export default function ReservationSection() {
   const { date, setDate, slots, closedNote, serviceLabel } = useTimeSlots();
   const { handleSubmit, modal } = useDemoForm({ onReset: () => setDate('') });
-  const isDesktop = useIsDesktop();
   const imageRef = useRef<HTMLDivElement>(null);
   // Set after mount so the static HTML and the first client render agree.
   const [minDate, setMinDate] = useState<string>();
   useEffect(() => setMinDate(todayISO()), []);
 
-  const { scrollYProgress } = useScroll({
-    target: imageRef,
-    offset: ['start end', 'end start'],
-  });
 
   // Right-column image drifts up 80px as the section scrolls through.
   // Disabled on mobile where the image is a fixed-height decorative block.
-  const rawY = useTransform(scrollYProgress, [0, 1], ['0px', '-80px']);
-  const imageY = useTransform(rawY, (v) => (isDesktop ? v : '0px'));
 
   return (
     <section
@@ -67,7 +58,6 @@ export default function ReservationSection() {
       data-hide-mobile-bar
       className="relative flex flex-col md:flex-row md:items-stretch"
     >
-      <div aria-hidden className="blend-in-paper" />
 
       {/* LEFT: form column (55%) */}
       <div className="bg-forest px-5 py-16 md:w-[55%] md:px-12 md:py-20">
@@ -213,7 +203,7 @@ export default function ReservationSection() {
         ref={imageRef}
         className="relative h-[280px] overflow-hidden md:h-auto md:min-h-full md:w-[45%] md:self-stretch"
       >
-        <m.div style={{ y: imageY }} className="absolute inset-0 scale-110">
+        <div className="absolute inset-0 scale-110">
           <Image
             src={asset('/images/restaurant-interior.webp')}
             alt="The warm, wood-paneled dining room at Harvest Table"
@@ -221,7 +211,7 @@ export default function ReservationSection() {
             className="object-cover"
             sizes="(min-width: 768px) 45vw, 100vw"
           />
-        </m.div>
+        </div>
         {/* Subtle forest color wash over the photo */}
         <div className="absolute inset-0 bg-forest/20" />
       </div>

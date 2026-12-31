@@ -195,7 +195,7 @@ export default function Navbar() {
                     transition={{ delay: 0.04 * i + 0.1, duration: 0.3, ease: 'easeOut' }}
                     className="flex items-baseline gap-4 border-b border-linen/10 py-4 first:pt-0"
                   >
-                    <span className="font-mono text-label text-gold">
+                    <span className="font-sans text-sm text-gold">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <Link
@@ -224,7 +224,7 @@ export default function Navbar() {
                 <a
                   href={PHONE_HREF}
                   onClick={() => setMenuOpen(false)}
-                  className="mt-2 flex min-h-[48px] items-center justify-center font-mono text-label tracking-wide text-linen/85 transition-colors duration-200 hover:text-gold focus:outline-none focus-visible:text-gold"
+                  className="mt-2 flex min-h-[48px] items-center justify-center font-sans text-sm tracking-wide text-linen/85 transition-colors duration-200 hover:text-gold focus:outline-none focus-visible:text-gold"
                 >
                   {CONTACT.phone}
                 </a>

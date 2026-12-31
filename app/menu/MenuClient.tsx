@@ -7,49 +7,20 @@
 import Image from 'next/image';
 import { asset } from '@/lib/basePath';
 import { useEffect, useRef, useState } from 'react';
-import { m, useScroll, useTransform } from 'framer-motion';
 import { MENU, DIETARY_LABELS, type DietaryFlag } from '@/data/menu';
 import { CURRENT_SEASON, MENU_UPDATED } from '@/data/restaurant';
 import { ButtonLink } from '@/components/ui/Button';
-import { useIsDesktop } from '@/lib/useIsDesktop';
+import SetTable from '@/components/table/SetTable';
 import MenuSection from '@/components/menu/MenuSection';
 
 // ── PART 1: Page hero ────────────────────────────────────────────────────────
 
 function MenuHero() {
-  const isDesktop = useIsDesktop();
-  const { scrollY } = useScroll();
-  const rawY = useTransform(scrollY, [0, 400], [0, 120]);
-  const imageY = useTransform(rawY, (v) => (isDesktop ? v : 0));
-
   return (
-    <div className="relative min-h-[240px] overflow-hidden md:h-[360px] print:h-auto print:overflow-visible">
-      <m.div style={{ y: imageY }} className="absolute inset-0 scale-110 print:hidden">
-        <Image
-          src={asset('/images/farm-field.webp')}
-          alt="California farm fields at golden hour"
-          fill
-          priority
-          className="object-cover"
-          style={{ objectPosition: 'center 60%' }}
-          sizes="100vw"
-        />
-      </m.div>
-      <div className="absolute inset-0 bg-forest/70 print:hidden" />
-      <div className="relative z-10 flex min-h-[240px] flex-col items-center justify-center px-5 py-10 text-center md:h-full">
-        <h1 className="font-display text-5xl font-semibold leading-[1.05] text-linen md:text-6xl print:text-forest">
-          The {CURRENT_SEASON} Menu
-        </h1>
-        <p className="mt-3 max-w-md font-sans text-base leading-relaxed text-linen/90 print:text-ink">
-          Every dish names the farm it came from. Dishes marked Seasonal change
-          with the harvest.
-        </p>
-        <p className="mt-4 font-mono text-label uppercase tracking-label text-gold">
-          Updated {MENU_UPDATED}
-        </p>
-      </div>
-      <div aria-hidden className="blend-out-linen print:hidden" />
-    </div>
+    <SetTable title={`The ${CURRENT_SEASON.split(' ')[0].toLowerCase()} menu`} plates={['riverbend', 'foggyhollow', 'sunnyside']}>
+      <p>Every dish names the farm it came from. Some are only here while the crop is.</p>
+      <p className="mt-3">Updated {MENU_UPDATED}</p>
+    </SetTable>
   );
 }
 
@@ -74,7 +45,7 @@ function SectionNav({ activeId }: { activeId: string }) {
                     block: 'start',
                   });
                 }}
-                className={`relative flex h-[52px] items-center whitespace-nowrap font-mono text-label uppercase tracking-label transition-colors duration-200 ${
+                className={`relative flex h-[52px] items-center whitespace-nowrap font-sans text-base font-medium transition-colors duration-200 ${
                   isActive ? 'text-gold-dark' : 'text-fog-dark hover:text-ink'
                 }`}
               >
@@ -89,7 +60,7 @@ function SectionNav({ activeId }: { activeId: string }) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="hidden min-h-[40px] items-center gap-2 whitespace-nowrap rounded-full border border-fog/40 px-4 font-sans text-xs text-fog-dark transition-colors hover:border-forest hover:text-forest md:inline-flex"
+          className="hidden min-h-[40px] items-center gap-2 whitespace-nowrap rounded-full border border-fog/40 px-4 font-sans text-sm text-fog-dark transition-colors hover:border-forest hover:text-forest md:inline-flex"
         >
           Print menu
         </button>
@@ -103,20 +74,6 @@ function SectionNav({ activeId }: { activeId: string }) {
 function DietaryKey() {
   return (
     <div className="print-hide bg-linen px-5 py-4 md:px-8">
-      <div
-        className="mx-auto flex max-w-3xl flex-wrap gap-x-5 gap-y-2"
-        role="group"
-        aria-label="Dietary key"
-      >
-        {(Object.entries(DIETARY_LABELS) as [DietaryFlag, string][]).map(([flag, label]) => (
-          <span key={flag} className="flex items-center gap-2 font-sans text-sm text-fog-dark">
-            <span className="rounded-full border border-fog/40 px-2 py-0.5 font-mono text-label text-fog-dark">
-              {flag}
-            </span>
-            {label}
-          </span>
-        ))}
-      </div>
     </div>
   );
 }
@@ -125,7 +82,7 @@ function DietaryKey() {
 
 function DrinksNote() {
   return (
-    <div className="blend-top-linen bg-linen px-5 py-16 md:px-8">
+    <div className="bg-linen px-5 py-16 md:px-8">
       <div className="mx-auto max-w-3xl">
         <div className="grid grid-cols-1 gap-10 text-left md:grid-cols-2 md:gap-12">
           <div>
@@ -157,7 +114,7 @@ function DrinksNote() {
 
 function BottomCta() {
   return (
-    <section className="print-hide blend-top-forest bg-forest py-16 text-center md:py-20">
+    <section className="print-hide bg-forest py-16 text-center md:py-20">
       <div className="px-5">
         <h2 className="font-display text-4xl font-normal text-linen md:text-5xl">
           Ready to sit down?

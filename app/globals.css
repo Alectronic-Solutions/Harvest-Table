@@ -64,18 +64,18 @@
     }
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-linen text-ink font-sans antialiased;
   }
 
-  /* Custom cursor users - hide default cursor only when cursor is active */
-  .custom-cursor-active {
-    cursor: none;
-  }
-
   /* Focus visible styles for keyboard navigation */
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 3px solid var(--color-gold);
     outline-offset: 2px;
   }
 
@@ -139,93 +139,6 @@
       mask-image: none;
     }
   }
-  /* Soft blends between sections so colours fade instead of meeting at a hard edge.
-     blend-top-*: gradient laid over the bottom of the previous section, for sections with a solid colour.
-     blend-in-* / blend-out-*: overlay div inside an image section, fading its top or bottom edge. */
-  .blend-top-forest,
-  .blend-top-linen,
-  .blend-top-paper {
-    position: relative;
-  }
-  .blend-top-forest::before,
-  .blend-top-linen::before,
-  .blend-top-paper::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -6rem;
-    z-index: 1;
-    height: 6rem;
-    pointer-events: none;
-  }
-  .blend-in-forest,
-  .blend-in-linen,
-  .blend-in-paper,
-  .blend-out-forest,
-  .blend-out-linen,
-  .blend-out-paper {
-    position: absolute;
-    left: 0;
-    right: 0;
-    z-index: 1;
-    height: 5rem;
-    pointer-events: none;
-  }
-  .blend-in-forest, .blend-in-linen, .blend-in-paper { top: 0; }
-  .blend-out-forest, .blend-out-linen, .blend-out-paper { bottom: 0; }
-  .blend-top-forest::before {
-    background-image: linear-gradient(to bottom, transparent, rgb(var(--rgb-forest)));
-  }
-  .blend-in-forest {
-    background-image: linear-gradient(to bottom, rgb(var(--rgb-forest)), transparent);
-  }
-  .blend-out-forest {
-    background-image: linear-gradient(to top, rgb(var(--rgb-forest)), transparent);
-  }
-  .blend-top-linen::before {
-    background-image: linear-gradient(to bottom, transparent, rgb(var(--rgb-linen)));
-  }
-  .blend-in-linen {
-    background-image: linear-gradient(to bottom, rgb(var(--rgb-linen)), transparent);
-  }
-  .blend-out-linen {
-    background-image: linear-gradient(to top, rgb(var(--rgb-linen)), transparent);
-  }
-  .blend-top-paper::before {
-    background-image: linear-gradient(to bottom, transparent, rgb(var(--rgb-paper)));
-  }
-  .blend-in-paper {
-    background-image: linear-gradient(to bottom, rgb(var(--rgb-paper)), transparent);
-  }
-  .blend-out-paper {
-    background-image: linear-gradient(to top, rgb(var(--rgb-paper)), transparent);
-  }
-  /* Legibility scrims and warm glows behind hero and section copy. */
-  .scrim-hero {
-    background-image: radial-gradient(ellipse 65% 55% at 50% 48%, rgb(var(--rgb-ink) / 0.5) 0%, transparent 72%);
-  }
-  .scrim-banner {
-    background-image: radial-gradient(ellipse 70% 80% at 50% 50%, rgb(var(--rgb-ink) / 0.5) 0%, transparent 75%);
-  }
-  .scrim-left {
-    background-image: radial-gradient(ellipse at left, rgb(var(--rgb-forest) / 0.3) 0%, transparent 60%);
-  }
-  .warmth-hero {
-    background-image: radial-gradient(ellipse 60% 70% at 50% 45%, rgb(var(--rgb-ember) / 0.08) 0%, transparent 70%);
-  }
-  .warmth-reviews {
-    background-image: radial-gradient(ellipse 70% 50% at 50% 40%, rgb(var(--rgb-ember) / 0.08) 0%, transparent 70%);
-  }
-  .glow-gold {
-    background-image: radial-gradient(circle, rgb(var(--rgb-gold) / 0.12) 0%, transparent 70%);
-  }
-  .text-shadow-title {
-    text-shadow: 0 2px 20px rgb(var(--rgb-ink) / 0.45);
-  }
-  .text-shadow-body {
-    text-shadow: 0 1px 10px rgb(var(--rgb-ink) / 0.4);
-  }
   .scrollbar-none {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -250,23 +163,10 @@
   .link-underline:focus-visible {
     background-size: 100% 1px;
   }
-
-  /* Grain texture overlay, applied via a fixed pseudo-element in GrainOverlay */
-  .grain {
-    position: fixed;
-    inset: 0;
-    z-index: 9998;
-    pointer-events: none;
-    opacity: 0.032;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 160px 160px;
-    mix-blend-mode: multiply;
-  }
 }
+
 /* Printable menu: strip the site chrome and print the menu as a clean list. */
 @media print {
-  .grain,
   header,
   footer,
   .print-hide,

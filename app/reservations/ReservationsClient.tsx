@@ -8,18 +8,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { m, useScroll, useTransform } from 'framer-motion';
 import { asset } from '@/lib/basePath';
-import { CONTACT, HOURS, PHONE_HREF, MAPS_URL } from '@/data/restaurant';
+import { CONTACT, HOURS, PHONE_HREF } from '@/data/restaurant';
 import { upcomingEvents } from '@/data/events';
 import { RESERVATION_FAQS } from '@/data/faq';
-import { useIsDesktop } from '@/lib/useIsDesktop';
 import { todayISO, useTimeSlots } from '@/lib/useTimeSlots';
+import SetTable from '@/components/table/SetTable';
 import { useDemoForm } from '@/components/DemoModal';
 
-const TICKETED_EVENTS = upcomingEvents().filter((e) => e.startDate && !e.soldOut);
+const TICKETED_EVENTS = upcomingEvents().filter((e) => e.category !== 'private' && !e.soldOut);
 
-const labelClass = 'mb-1 block font-mono text-label uppercase tracking-label text-fog-dark';
+const labelClass = 'mb-1 block font-sans text-base font-medium text-fog-dark';
 
 const inputClass =
   'w-full min-h-[48px] border-0 border-b border-fog/40 bg-transparent py-3 font-sans text-base text-ink transition-colors focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark md:text-sm';
@@ -201,7 +200,7 @@ function ReservationForm() {
 
 function Faq() {
   return (
-    <section aria-labelledby="faq-heading" className="blend-top-paper bg-paper px-5 py-16 text-left md:px-8 md:py-20">
+    <section aria-labelledby="faq-heading" className="bg-paper px-5 py-16 text-left md:px-8 md:py-20">
       <div className="mx-auto max-w-3xl">
         <h2 id="faq-heading" className="font-display text-4xl font-semibold text-forest">
           Good to know
@@ -213,7 +212,7 @@ function Faq() {
                 <span aria-hidden className="md:hidden" />
                 <span className="text-left">{f.question}</span>
                 <span
-                  className="justify-self-end font-mono text-lg text-gold-dark transition-transform duration-200 group-open:rotate-45"
+                  className="justify-self-end font-sans text-lg text-gold-dark transition-transform duration-200 group-open:rotate-45"
                   aria-hidden
                 >
                   +
@@ -231,43 +230,12 @@ function Faq() {
 // ── Page root ─────────────────────────────────────────────────────────────────
 
 export default function ReservationsClient() {
-  const isDesktop = useIsDesktop();
-  const { scrollY } = useScroll();
-  const rawHeroY = useTransform(scrollY, [0, 400], [0, 130]);
-  const heroY = useTransform(rawHeroY, (v) => (isDesktop ? v : 0));
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative flex h-[220px] items-center justify-center overflow-hidden md:h-[300px]">
-        <m.div style={{ y: heroY }} className="absolute inset-0 scale-110">
-          <Image
-            src={asset('/images/restaurant-interior.webp')}
-            alt="Candlelit dining room set for evening service"
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="100vw"
-          />
-        </m.div>
-        <div className="absolute inset-0 bg-forest/70" />
-        <div className="absolute inset-0 scrim-banner" />
-        <div className="relative z-10 mx-auto max-w-xl px-5 text-center">
-          <h1
-            className="text-shadow-title font-display text-5xl font-semibold leading-[1.05] text-linen md:text-6xl"
-            
-          >
-            Reserve a Table
-          </h1>
-          <p
-            className="text-shadow-body mx-auto mt-3 max-w-sm font-sans text-sm text-linen/95 md:max-w-none"
-            
-          >
-            Dinner Tuesday to Saturday · Brunch Sunday · Walk-ins welcome at the bar
-          </p>
-        </div>
-        <div aria-hidden className="blend-out-linen" />
-      </section>
+      <SetTable title="Reserve a table" party>
+        <p>Dinner Tuesday to Saturday, brunch Sunday. Walk-ins are welcome at the bar.</p>
+      </SetTable>
 
       {/* Form + sidebar */}
       <section className="bg-linen px-5 py-16 md:px-8 md:py-20">
@@ -275,64 +243,48 @@ export default function ReservationsClient() {
           <div className="grid grid-cols-1 items-stretch lg:grid-cols-[3fr_2fr]">
 
             {/* Form */}
-            <m.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+            <div
               className="border border-fog/20 bg-paper p-6 md:p-10"
             >
               <Suspense fallback={<div className="min-h-[640px]" />}>
                 <ReservationForm />
               </Suspense>
-            </m.div>
+            </div>
 
             {/* Info sidebar */}
-            <m.aside
+            <aside
               aria-label="Hours and location"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
               className="flex flex-col gap-10 bg-forest p-6 text-left md:p-10"
             >
               <div>
-                <h2 className="font-mono text-label uppercase tracking-label text-gold">Hours</h2>
+                <h2 className="font-sans text-base font-medium text-gold">Hours</h2>
                 <dl className="mt-4 space-y-4">
                   {HOURS.map((h) => (
                     <div key={h.day}>
                       <dt className="font-sans text-base font-medium text-linen">{h.day}</dt>
-                      <dd className="mt-0.5 font-mono text-sm text-linen/80">{h.time}</dd>
+                      <dd className="mt-0.5 font-sans text-sm text-linen/80">{h.time}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
 
               <div>
-                <h2 className="font-mono text-label uppercase tracking-label text-gold">Find us</h2>
+                <h2 className="font-sans text-base font-medium text-gold">Find us</h2>
                 <address className="mt-3 font-sans text-base not-italic leading-relaxed text-linen/90">
                   {CONTACT.address}
                   <br />
                   {CONTACT.city}
                 </address>
                 <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex min-h-12 items-center font-sans text-base text-linen/80 underline underline-offset-4 hover:text-gold"
-                >
-                  Get directions
-                </a>
-                <a
                   href={PHONE_HREF}
-                  className="flex min-h-12 items-center font-mono text-base text-gold transition-opacity hover:opacity-80"
+                  className="flex min-h-12 items-center font-sans text-base text-gold transition-opacity hover:opacity-80"
                 >
                   {CONTACT.phone}
                 </a>
               </div>
 
               <div>
-                <h2 className="font-mono text-label uppercase tracking-label text-gold">
+                <h2 className="font-sans text-base font-medium text-gold">
                   Parties of 9 or more
                 </h2>
                 <p className="mt-2 font-sans text-base leading-relaxed text-linen/90">
@@ -342,7 +294,7 @@ export default function ReservationsClient() {
               </div>
 
               <div>
-                <h2 className="font-mono text-label uppercase tracking-label text-gold">
+                <h2 className="font-sans text-base font-medium text-gold">
                   Private dining
                 </h2>
                 <p className="mt-2 font-sans text-base leading-relaxed text-linen/90">
@@ -352,10 +304,10 @@ export default function ReservationsClient() {
                   href="/contact/?inquiry=private-dining"
                   className="mt-2 inline-flex min-h-12 items-center font-sans text-base text-gold underline underline-offset-4 transition-opacity hover:opacity-80"
                 >
-                  Inquire about private events &rarr;
+                  Inquire about private events
                 </Link>
               </div>
-            </m.aside>
+            </aside>
           </div>
         </div>
       </section>
@@ -372,7 +324,6 @@ export default function ReservationsClient() {
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-forest/30" />
-        <div aria-hidden className="blend-in-paper" />
       </section>
     </>
   );

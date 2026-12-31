@@ -7,60 +7,18 @@
 import Image from 'next/image';
 import { asset } from '@/lib/basePath';
 import { useRef, useState } from 'react';
-import { m, useScroll, useTransform } from 'framer-motion';
-import { useIsDesktop } from '@/lib/useIsDesktop';
 import type { Event, EventCategory } from '@/data/events';
+import SetTable from '@/components/table/SetTable';
 import { useDemoForm } from '@/components/DemoModal';
 import { ButtonLink, buttonClasses } from '@/components/ui/Button';
-
-const CATEGORY_LABELS: Record<EventCategory, string> = {
-  wine: 'Wine Dinner',
-  'chefs-table': "Chef's Table",
-  holiday: 'Holiday Dinner',
-  private: 'Private Dining',
-};
-
-// Parts of a date for the badge, read in Pacific time.
-function badgeParts(iso: string) {
-  const d = new Date(iso);
-  const fmt = (opts: Intl.DateTimeFormatOptions) =>
-    d.toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', ...opts });
-  return { month: fmt({ month: 'short' }), day: fmt({ day: 'numeric' }), weekday: fmt({ weekday: 'short' }) };
-}
 
 // ── Hero ──────────────────────────────────────────────────────────────────────
 
 function EventsHero() {
-  const isDesktop = useIsDesktop();
-  const { scrollY } = useScroll();
-  const rawY = useTransform(scrollY, [0, 400], [0, 120]);
-  const imageY = useTransform(rawY, (v) => (isDesktop ? v : 0));
-
   return (
-    <section className="relative flex h-[280px] items-center justify-center overflow-hidden md:h-[380px]">
-      <m.div style={{ y: imageY }} className="absolute inset-0 scale-110">
-        <Image
-          src={asset('/images/event-harvest-moon.webp')}
-          alt="A candlelit dinner table set outdoors in the evening"
-          fill
-          priority
-          className="object-cover"
-          style={{ objectPosition: 'center 55%' }}
-          sizes="100vw"
-        />
-      </m.div>
-      <div className="absolute inset-0 bg-forest/60" />
-      <div className="relative z-10 px-5 text-center">
-        <h1 className="font-display text-5xl font-semibold leading-[1.05] text-linen md:text-6xl">
-          Events
-        </h1>
-        <p className="mx-auto mt-4 max-w-sm font-sans text-base leading-relaxed text-linen/90">
-          A handful of special dinners each season, in the vineyard, at the
-          pass, and around the holidays. Seats go quickly.
-        </p>
-      </div>
-      <div aria-hidden className="blend-out-linen" />
-    </section>
+    <SetTable title="Special dinners" plates={['fivemile', 'oakrow', 'deltaspirit']}>
+      <p>A handful each season: in the vineyard, at the pass and around the holidays.</p>
+    </SetTable>
   );
 }
 
@@ -105,26 +63,17 @@ function WaitlistForm({ event }: { event: Event }) {
 
 function EventCard({ event, index }: { event: Event; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const isDesktop = useIsDesktop();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const rawY = useTransform(scrollYProgress, [0, 1], ['0px', '-35px']);
-  const imageY = useTransform(rawY, (v) => (isDesktop ? v : '0px'));
-  const badge = event.startDate ? badgeParts(event.startDate) : null;
 
   return (
-    <m.article
+    <article
       ref={ref}
       id={event.id}
       aria-labelledby={`${event.id}-title`}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, delay: Math.min(index, 2) * 0.08 }}
-      className="flex flex-col overflow-hidden rounded-sm bg-paper shadow-[0_18px_40px_-28px_rgba(44,59,45,0.45)] md:flex-row"
+      className="flex flex-col overflow-hidden bg-paper md:flex-row"
     >
       {/* Image column */}
       <div className="relative aspect-[4/3] flex-shrink-0 overflow-hidden md:aspect-auto md:min-h-[360px] md:w-[42%]">
-        <m.div style={{ y: imageY }} className="absolute inset-[-24px]">
+        <div className="absolute inset-[-24px]">
           <Image
             src={asset(event.image)}
             alt={event.imageAlt}
@@ -132,20 +81,11 @@ function EventCard({ event, index }: { event: Event; index: number }) {
             className="object-cover"
             sizes="(min-width: 1024px) 430px, (min-width: 768px) 42vw, 100vw"
           />
-        </m.div>
-
-        {badge && (
-          <div className="absolute left-4 top-4 flex min-w-[64px] flex-col items-center rounded-sm bg-linen px-3 py-2 text-center shadow-md">
-            <span className="font-mono text-label uppercase tracking-label text-ember">{badge.month}</span>
-            <span className="font-display text-3xl font-semibold leading-none text-forest">{badge.day}</span>
-            <span className="mt-0.5 font-mono text-label uppercase tracking-label text-fog-dark">{badge.weekday}</span>
-          </div>
-        )}
-
+        </div>
         {event.soldOut && (
           <div className="absolute inset-0 flex items-center justify-center bg-forest/65">
-            <span className="rounded-full border border-gold/60 px-4 py-1.5 font-mono text-label uppercase tracking-label text-gold">
-              Sold Out
+            <span className="font-display text-3xl font-semibold text-linen">
+              The next one is full
             </span>
           </div>
         )}
@@ -158,34 +98,30 @@ function EventCard({ event, index }: { event: Event; index: number }) {
             {event.title}
           </h2>
           <p className="mt-1 font-display text-lg italic text-fog-dark">{event.subtitle}</p>
-          <p className="mt-3 font-mono text-label uppercase tracking-label text-ember">
-            {CATEGORY_LABELS[event.category]}
-            {event.venue ? ` · At ${event.venue.name}` : ''}
-          </p>
           <p className="mt-4 max-w-prose text-left font-sans text-base leading-relaxed text-fog-dark">
             {event.description}
           </p>
 
           <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-fog/20 pt-5 text-left">
             <div>
-              <dt className="font-mono text-label uppercase tracking-label text-fog-dark">Date</dt>
-              <dd className="mt-0.5 font-sans text-sm text-forest">
+              <dt className="font-sans text-base font-medium text-fog-dark">Date</dt>
+              <dd className="mt-0.5 font-sans text-base text-forest">
                 {event.startDate ? <time dateTime={event.startDate}>{event.date}</time> : event.date}
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-label uppercase tracking-label text-fog-dark">Time</dt>
-              <dd className="mt-0.5 font-sans text-sm text-forest">{event.time}</dd>
+              <dt className="font-sans text-base font-medium text-fog-dark">Time</dt>
+              <dd className="mt-0.5 font-sans text-base text-forest">{event.time}</dd>
             </div>
             <div>
-              <dt className="font-mono text-label uppercase tracking-label text-fog-dark">Price</dt>
-              <dd className="mt-0.5 font-mono text-sm text-ember">{event.price}</dd>
+              <dt className="font-sans text-base font-medium text-fog-dark">Price</dt>
+              <dd className="mt-0.5 font-sans text-base text-ember">{event.price}</dd>
             </div>
             {event.category !== 'private' && (
               <div>
-                <dt className="font-mono text-label uppercase tracking-label text-fog-dark">Seats</dt>
-                <dd className={`mt-0.5 font-sans text-sm ${event.soldOut ? 'text-ember' : 'text-forest'}`}>
-                  {event.soldOut ? 'Sold out' : `${event.seatsRemaining} of ${event.seats} left`}
+                <dt className="font-sans text-base font-medium text-fog-dark">Seats</dt>
+                <dd className={`mt-0.5 font-sans text-base ${event.soldOut ? 'text-ember' : 'text-forest'}`}>
+                  {event.soldOut ? `${event.seats}, all taken for the next one` : event.seats}
                 </dd>
               </div>
             )}
@@ -202,7 +138,7 @@ function EventCard({ event, index }: { event: Event; index: number }) {
           )}
         </div>
       </div>
-    </m.article>
+    </article>
   );
 }
 
@@ -211,7 +147,7 @@ function EventCard({ event, index }: { event: Event; index: number }) {
 function NewsletterStrip() {
   const { handleSubmit, modal } = useDemoForm();
   return (
-    <section aria-labelledby="newsletter-heading" className="blend-top-forest bg-forest py-16 md:py-20" data-hide-mobile-bar>
+    <section aria-labelledby="newsletter-heading" className="bg-forest py-16 md:py-20" data-hide-mobile-bar>
       {modal}
       <div className="mx-auto max-w-2xl px-5 text-center">
         <h2 id="newsletter-heading" className="font-display text-4xl font-normal text-linen">Be the first to know</h2>

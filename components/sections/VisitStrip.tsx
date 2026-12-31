@@ -1,11 +1,13 @@
 // One job: answer "when are you open and how do I get there" on the homepage.
 // Hours, address with directions, phone, parking, and a lazy-loaded map.
 
-import { CONTACT, HOURS, MAPS_EMBED_URL, MAPS_URL, PHONE_HREF } from '@/data/restaurant';
+import Image from 'next/image';
+import { asset } from '@/lib/basePath';
+import { CONTACT, HOURS, PHONE_HREF } from '@/data/restaurant';
 
 export default function VisitStrip() {
   return (
-    <section aria-labelledby="visit-heading" className="blend-top-linen bg-linen py-16 md:py-24">
+    <section aria-labelledby="visit-heading" className="bg-linen py-16 md:py-24">
       <div className="mx-auto grid max-w-content grid-cols-1 gap-10 px-5 md:grid-cols-12 md:gap-12 md:px-8">
         <div className="text-left md:col-span-5">
           <h2 id="visit-heading" className="font-display text-4xl font-semibold text-forest md:text-5xl">
@@ -24,18 +26,18 @@ export default function VisitStrip() {
             </p>
             <a
               href={PHONE_HREF}
-              className="mt-2 inline-flex min-h-12 items-center font-mono text-base text-ember transition-opacity hover:opacity-80"
+              className="mt-2 inline-flex min-h-12 items-center font-sans text-base text-ember transition-opacity hover:opacity-80"
             >
               {CONTACT.phone}
             </a>
           </address>
 
-          <h3 className="mt-6 font-mono text-label uppercase tracking-label text-fog-dark">Hours</h3>
+          <h3 className="mt-6 font-sans text-base font-medium text-fog-dark">Hours</h3>
           <dl className="mx-auto mt-3 max-w-sm divide-y divide-fog/20 border-y border-fog/20 md:mx-0">
             {HOURS.map((h) => (
               <div key={h.day} className="flex items-baseline justify-between gap-4 py-2.5">
                 <dt className="font-sans text-sm text-forest">{h.day}</dt>
-                <dd className="text-right font-mono text-sm text-fog-dark">{h.time}</dd>
+                <dd className="text-right font-sans text-sm text-fog-dark">{h.time}</dd>
               </div>
             ))}
           </dl>
@@ -46,28 +48,11 @@ export default function VisitStrip() {
             minutes away.
           </p>
 
-          <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row">
-            <a
-              href={MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-forest/40 px-8 py-3 font-sans text-base font-semibold text-forest transition-all duration-300 hover:border-forest hover:bg-forest hover:text-linen"
-            >
-              Get Directions
-            </a>
-          </div>
         </div>
 
         <div className="md:col-span-7">
-          <div className="relative h-[300px] overflow-hidden rounded-sm border border-fog/20 md:h-full md:min-h-[440px]">
-            <iframe
-              src={MAPS_EMBED_URL}
-              title={`Map showing ${CONTACT.name} at ${CONTACT.address}, ${CONTACT.city}`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 h-full w-full grayscale-[30%] focus:outline-none focus:ring-4 focus:ring-inset focus:ring-gold"
-              style={{ border: 0 }}
-            />
+          <div className="relative h-[300px] overflow-hidden md:h-full md:min-h-[440px]">
+            <Image src={asset('/images/restaurant-interior.webp')} alt="Evening light through the front windows of the dining room" fill className="object-cover" sizes="(min-width: 768px) 58vw, 100vw" />
           </div>
         </div>
       </div>

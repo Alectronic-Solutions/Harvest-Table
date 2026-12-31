@@ -9,12 +9,12 @@ type Variant = 'primary' | 'outline';
 type Tone = 'light' | 'dark';
 
 const BASE =
-  'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-8 py-3 font-sans text-base font-semibold tracking-wide transition-all duration-300 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2';
+  'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-8 py-3 font-sans text-base font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2';
 
 const VARIANTS: Record<Variant, Record<Tone, string>> = {
   primary: {
-    light: 'bg-gold text-forest shadow-[0_8px_24px_-12px_rgba(44,59,45,0.45)] hover:bg-gold/90 focus-visible:ring-offset-linen',
-    dark: 'bg-gold text-forest shadow-[0_0_32px_rgba(212,168,67,0.25)] hover:bg-gold/90 focus-visible:ring-offset-forest',
+    light: 'bg-gold text-forest hover:bg-gold/90 focus-visible:ring-offset-linen',
+    dark: 'bg-gold text-forest hover:bg-gold/90 focus-visible:ring-offset-forest',
   },
   outline: {
     light: 'border border-forest/40 text-forest hover:border-forest hover:bg-forest hover:text-linen focus-visible:ring-offset-linen',

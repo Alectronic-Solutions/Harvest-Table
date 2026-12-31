@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { pageUrl } from '@/lib/basePath';
 import { pageOpenGraph } from '@/lib/metadata';
-import Hero from '@/components/sections/Hero';
-import PhilosophyStrip from '@/components/sections/PhilosophyStrip';
+import LongTable from '@/components/table/LongTable';
 import VisitStrip from '@/components/sections/VisitStrip';
 
 // Below-the-fold sections: still server-rendered into the static HTML (so
@@ -14,7 +13,6 @@ const Farmers = dynamic(() => import('@/components/sections/Farmers'));
 const ReservationSection = dynamic(() => import('@/components/sections/ReservationSection'));
 const TheSpace = dynamic(() => import('@/components/sections/TheSpace'));
 const PrivateDining = dynamic(() => import('@/components/sections/PrivateDining'));
-const GuestReviews = dynamic(() => import('@/components/sections/GuestReviews'));
 
 // The home page uses the layout's default title (no template suffix).
 const title = 'Harvest Table | Farm-to-Table Restaurant in Lodi, CA';
@@ -31,11 +29,9 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <PhilosophyStrip />
+      <LongTable />
       <MenuPreview />
       <Farmers />
-      <GuestReviews />
       <ReservationSection />
       <TheSpace />
       <PrivateDining />

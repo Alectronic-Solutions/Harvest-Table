@@ -5,10 +5,8 @@ import {
   CONTACT,
   DAY_NAMES,
   GEO,
-  MAPS_URL,
   PRICE_RANGE,
   SERVICE_PERIODS,
-  SOCIAL,
 } from '@/data/restaurant';
 import type { DietaryFlag, MenuSection } from '@/data/menu';
 import type { Event } from '@/data/events';
@@ -51,8 +49,6 @@ export function restaurantSchema() {
     logo: assetUrl('/icon-512.png'),
     address: POSTAL_ADDRESS,
     geo: { '@type': 'GeoCoordinates', latitude: GEO.latitude, longitude: GEO.longitude },
-    hasMap: MAPS_URL,
-    sameAs: [SOCIAL.instagram, SOCIAL.facebook],
     servesCuisine: ['American', 'Farm-to-Table', 'Californian', 'Seasonal'],
     priceRange: PRICE_RANGE,
     openingHoursSpecification: SERVICE_PERIODS.map((p) => ({
