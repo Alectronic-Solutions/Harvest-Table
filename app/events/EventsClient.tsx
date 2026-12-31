@@ -1,13 +1,12 @@
 'use client';
 
-// One job: list upcoming events as horizontal cards with a date badge, seat
-// availability, and the right action for each (reserve seats, join the
-// waitlist, or inquire), followed by a newsletter signup strip.
+// One job: show what is coming at the table. The monthly dinner leads, the
+// once-a-year dinners read like a menu, and the private room closes.
 
 import Image from 'next/image';
 import { asset } from '@/lib/basePath';
-import { useRef, useState } from 'react';
-import type { Event, EventCategory } from '@/data/events';
+import { useState } from 'react';
+import type { Event } from '@/data/events';
 import SetTable from '@/components/table/SetTable';
 import { useDemoForm } from '@/components/DemoModal';
 import { ButtonLink, buttonClasses } from '@/components/ui/Button';
@@ -59,86 +58,109 @@ function WaitlistForm({ event }: { event: Event }) {
   );
 }
 
-// ── Event card ────────────────────────────────────────────────────────────────
+// ── The three parts of the page ───────────────────────────────────────────────
 
-function EventCard({ event, index }: { event: Event; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-
+/** Short facts in one line of reading, the way a host would say them. */
+function Facts({ event, className = '' }: { event: Event; className?: string }) {
   return (
-    <article
-      ref={ref}
+    <dl className={`flex flex-wrap gap-x-8 gap-y-3 font-sans text-base ${className}`}>
+      <div>
+        <dt className="sr-only">Time</dt>
+        <dd>{event.time}</dd>
+      </div>
+      <div>
+        <dt className="sr-only">Price</dt>
+        <dd>{event.price}</dd>
+      </div>
+      <div>
+        <dt className="sr-only">Seats</dt>
+        <dd>{event.seats} seats</dd>
+      </div>
+    </dl>
+  );
+}
+
+/** The dinner that comes round every month leads the page. */
+function MonthlyTable({ event }: { event: Event }) {
+  return (
+    <section
       id={event.id}
       aria-labelledby={`${event.id}-title`}
-      className="flex flex-col overflow-hidden bg-paper md:flex-row"
+      className="grid bg-paper lg:min-h-[640px] lg:grid-cols-[1.15fr_1fr]"
     >
-      {/* Image column */}
-      <div className="relative aspect-[4/3] flex-shrink-0 overflow-hidden md:aspect-auto md:min-h-[360px] md:w-[42%]">
-        <div className="absolute inset-[-24px]">
-          <Image
-            src={asset(event.image)}
-            alt={event.imageAlt}
-            fill
-            className="object-cover"
-            sizes="(min-width: 1024px) 430px, (min-width: 768px) 42vw, 100vw"
-          />
-        </div>
-        {event.soldOut && (
-          <div className="absolute inset-0 flex items-center justify-center bg-forest/65">
-            <span className="font-display text-3xl font-semibold text-linen">
-              The next one is full
-            </span>
-          </div>
-        )}
+      <div className="relative aspect-[4/3] lg:aspect-auto">
+        <Image src={asset(event.image)} alt={event.imageAlt} fill priority className="object-cover" sizes="(min-width: 1024px) 54vw, 100vw" />
       </div>
+      <div className="flex flex-col justify-center px-5 py-14 text-left md:px-12 lg:px-16">
+        <h2 id={`${event.id}-title`} className="font-display text-5xl font-semibold leading-none text-forest md:text-7xl">
+          {event.title}
+        </h2>
+        <p className="mt-3 font-display text-2xl text-ember md:text-3xl">{event.date}</p>
+        <p className="mt-6 max-w-prose font-sans text-lg leading-relaxed text-ink">{event.description}</p>
+        <Facts event={event} className="mt-6 text-forest" />
+        {event.soldOut && <p className="mt-6 font-sans text-base text-ink">The next one is full. Leave your email and we will write if a seat opens.</p>}
+        <div className="mt-6">
+          {event.soldOut ? <WaitlistForm event={event} /> : <ButtonLink href={`/reservations/?event=${event.id}`}>Reserve Seats</ButtonLink>}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-      {/* Content column */}
-      <div className="flex flex-1 flex-col justify-between p-6 text-left md:p-10">
-        <div>
-          <h2 id={`${event.id}-title`} className="font-display text-3xl font-semibold leading-tight text-forest md:text-4xl">
-            {event.title}
-          </h2>
-          <p className="mt-1 font-display text-lg italic text-fog-dark">{event.subtitle}</p>
-          <p className="mt-4 max-w-prose text-left font-sans text-base leading-relaxed text-fog-dark">
-            {event.description}
-          </p>
-
-          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-fog/20 pt-5 text-left">
-            <div>
-              <dt className="font-sans text-base font-medium text-fog-dark">Date</dt>
-              <dd className="mt-0.5 font-sans text-base text-forest">
-                {event.startDate ? <time dateTime={event.startDate}>{event.date}</time> : event.date}
-              </dd>
-            </div>
-            <div>
-              <dt className="font-sans text-base font-medium text-fog-dark">Time</dt>
-              <dd className="mt-0.5 font-sans text-base text-forest">{event.time}</dd>
-            </div>
-            <div>
-              <dt className="font-sans text-base font-medium text-fog-dark">Price</dt>
-              <dd className="mt-0.5 font-sans text-base text-ember">{event.price}</dd>
-            </div>
-            {event.category !== 'private' && (
-              <div>
-                <dt className="font-sans text-base font-medium text-fog-dark">Seats</dt>
-                <dd className={`mt-0.5 font-sans text-base ${event.soldOut ? 'text-ember' : 'text-forest'}`}>
-                  {event.soldOut ? `${event.seats}, all taken for the next one` : event.seats}
-                </dd>
+/** Dinners that happen once a year, written out like courses on a menu. */
+function YearlyDinners({ events }: { events: Event[] }) {
+  return (
+    <section aria-labelledby="yearly-title" className="bg-linen px-5 py-20 text-left md:px-8 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <h2 id="yearly-title" className="font-display text-4xl font-semibold text-forest md:text-6xl">
+          Once a year
+        </h2>
+        <ol className="mt-10 md:mt-14">
+          {events.map((event) => (
+            <li
+              key={event.id}
+              id={event.id}
+              className="grid gap-x-12 gap-y-6 border-t border-forest/30 py-10 md:grid-cols-[1fr_260px] md:py-12 lg:grid-cols-[300px_1fr_300px]"
+            >
+              <p className="font-display text-2xl leading-snug text-ember lg:text-3xl">{event.date}</p>
+              <div className="md:col-start-1 lg:col-start-2">
+                <h3 className="font-display text-3xl font-semibold leading-tight text-forest md:text-4xl">{event.title}</h3>
+                <p className="mt-3 max-w-prose font-sans text-base leading-relaxed text-ink">{event.description}</p>
+                <Facts event={event} className="mt-5 text-forest" />
+                <div className="mt-6">
+                  <ButtonLink href={`/reservations/?event=${event.id}`} variant="outline">Reserve seats</ButtonLink>
+                </div>
               </div>
-            )}
-          </dl>
-        </div>
+              <div className="relative aspect-[4/3] md:col-start-2 md:row-span-2 md:row-start-1 md:aspect-[4/5] lg:col-start-3 lg:row-span-1 lg:aspect-square">
+                <Image src={asset(event.image)} alt={event.imageAlt} fill className="object-cover" sizes="(min-width: 768px) 300px, 100vw" />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
 
-        <div className="mt-8 flex justify-center md:justify-start">
-          {event.soldOut ? (
-            <WaitlistForm event={event} />
-          ) : event.category === 'private' ? (
-            <ButtonLink href="/contact/?inquiry=private-dining">Inquire About Private Dining</ButtonLink>
-          ) : (
-            <ButtonLink href={`/reservations/?event=${event.id}`}>Reserve Seats</ButtonLink>
-          )}
+/** The private room: the photo sets the scene, the words stand on plain paper. */
+function PrivateRoom({ event }: { event: Event }) {
+  return (
+    <section id={event.id} aria-labelledby={`${event.id}-title`} className="bg-paper px-5 py-20 text-left md:px-8 md:py-28">
+      <div className="mx-auto grid max-w-6xl items-end gap-x-16 gap-y-10 md:grid-cols-[1fr_1fr]">
+        <div>
+          <h2 id={`${event.id}-title`} className="font-display text-4xl font-semibold leading-tight text-forest md:text-6xl">
+            Or take the whole room
+          </h2>
+          <p className="mt-6 max-w-prose font-sans text-lg leading-relaxed text-ink">{event.description}</p>
+          <div className="mt-8">
+            <ButtonLink href="/contact/?inquiry=private-dining">Ask about private dining</ButtonLink>
+          </div>
+        </div>
+        <div className="relative aspect-[4/5]">
+          <Image src={asset(event.image)} alt={event.imageAlt} fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
         </div>
       </div>
-    </article>
+    </section>
   );
 }
 
@@ -183,17 +205,15 @@ function NewsletterStrip() {
 // ── Page root ─────────────────────────────────────────────────────────────────
 
 export default function EventsClient({ events }: { events: Event[] }) {
+  const monthly = events.find((e) => e.category === 'chefs-table');
+  const room = events.find((e) => e.category === 'private');
   return (
     <>
       <EventsHero />
 
-      <section aria-label="Upcoming events" className="bg-linen px-5 py-16 md:px-8 md:py-24">
-        <div className="mx-auto max-w-5xl space-y-10 md:space-y-14">
-          {events.map((event, i) => (
-            <EventCard key={event.id} event={event} index={i} />
-          ))}
-        </div>
-      </section>
+      {monthly && <MonthlyTable event={monthly} />}
+      <YearlyDinners events={events.filter((e) => e !== monthly && e !== room)} />
+      {room && <PrivateRoom event={room} />}
 
       <NewsletterStrip />
     </>

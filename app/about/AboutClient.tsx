@@ -84,7 +84,7 @@ function OriginStory() {
                 sizes="(max-width: 768px) 100vw, 42vw"
               />
             </div>
-            <blockquote className="mt-8 border-l-2 border-gold pl-5 text-left">
+            <blockquote className="mt-8 text-left">
               <p className="font-display text-xl font-normal italic leading-relaxed text-forest">
                 &ldquo;The best ingredient is always the one you did not plan for. That is why we do
                 not lock our menu in advance.&rdquo;
@@ -145,8 +145,8 @@ function Timeline() {
         </h2>
         <ol className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
           {MILESTONES.map((milestone) => (
-            <li key={milestone.year} className="border-l-2 border-gold/60 pl-5">
-              <p className="font-sans text-sm text-ember">{milestone.year}</p>
+            <li key={milestone.year} className="border-t border-forest/30 pt-4">
+              <p className="font-display text-4xl text-ember">{milestone.year}</p>
               <p className="mt-2 font-sans text-base leading-relaxed text-fog-dark">{milestone.text}</p>
             </li>
           ))}
