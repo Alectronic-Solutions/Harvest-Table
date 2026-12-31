@@ -123,7 +123,7 @@ function BottomCta() {
           Dinner Tuesday through Saturday. Brunch on Sunday.
         </p>
         <ButtonLink href="/reservations" tone="dark" className="mt-8">
-          Reserve a Table
+          Reserve a table
         </ButtonLink>
       </div>
     </section>

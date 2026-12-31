@@ -192,7 +192,7 @@ function BottomCta() {
           Come see what is on the menu tonight.
         </h2>
         <ButtonLink href="/reservations" tone="dark" className="mt-8">
-          Reserve a Table
+          Reserve a table
         </ButtonLink>
       </div>
     </section>

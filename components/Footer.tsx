@@ -101,7 +101,7 @@ export default function Footer() {
               href="/reservations"
               className="mt-4 inline-flex min-h-[48px] items-center rounded-full bg-gold px-6 py-2.5 font-sans text-base font-semibold text-forest transition-opacity hover:opacity-90"
             >
-              Reserve a Table
+              Reserve a table
             </Link>
           </div>
 

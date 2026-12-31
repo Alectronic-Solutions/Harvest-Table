@@ -1,6 +1,6 @@
 'use client';
 
-// One job: keep "Reserve a Table" and "Call" one tap away on phones. Fixed to
+// One job: keep "Reserve a table" and "Call" one tap away on phones. Fixed to
 // the bottom of the viewport below md, it appears after the visitor scrolls
 // past the first screen, and steps aside on /reservations and whenever the
 // footer (which carries the same actions) is on screen.
@@ -75,7 +75,7 @@ export default function MobileReserveBar() {
           tabIndex={show ? 0 : -1}
           className="flex min-h-[48px] flex-1 items-center justify-center rounded-full bg-gold font-sans text-base font-semibold text-forest"
         >
-          Reserve a Table
+          Reserve a table
         </Link>
       </div>
     </nav>

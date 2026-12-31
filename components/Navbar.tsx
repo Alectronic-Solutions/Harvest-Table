@@ -163,7 +163,7 @@ export default function Navbar() {
             href="/reservations"
             className="hidden rounded-full bg-gold px-5 py-2.5 font-sans text-base font-semibold text-forest transition-all duration-300 hover:scale-[1.02] hover:opacity-90 lg:inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-linen"
           >
-            Reserve a Table
+            Reserve a table
           </Link>
         </div>
       </nav>
@@ -219,7 +219,7 @@ export default function Navbar() {
                   onClick={() => setMenuOpen(false)}
                   className="flex h-14 items-center justify-center rounded-full bg-gold font-sans text-base font-semibold text-forest transition-transform duration-200 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
                 >
-                  Reserve a Table
+                  Reserve a table
                 </Link>
                 <a
                   href={PHONE_HREF}

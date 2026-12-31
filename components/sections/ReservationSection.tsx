@@ -97,7 +97,7 @@ export default function ReservationSection() {
                 name="phone"
                 autoComplete="tel"
                 inputMode="tel"
-                placeholder="(209) 555-0000"
+                placeholder="(209) 555-0123"
                 className={inputClass}
               />
             </div>
@@ -188,7 +188,7 @@ export default function ReservationSection() {
                 type="submit"
                 className="mt-2 min-h-[52px] w-full rounded-full bg-gold py-4 font-sans text-base font-semibold text-forest transition-all duration-300 hover:scale-[1.01] hover:bg-gold/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
               >
-                Reserve a Table
+                Reserve a table
               </button>
               <p className="mt-3 text-left font-sans text-sm text-linen/85">
                 We confirm every request within 2 hours during business hours.

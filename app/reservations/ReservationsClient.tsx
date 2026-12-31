@@ -63,30 +63,6 @@ function ReservationForm() {
           </div>
         )}
 
-        <div className="sm:col-span-2">
-          <label htmlFor="res-name" className={labelClass}>Full name</label>
-          <input id="res-name" type="text" name="name" required autoComplete="name" className={inputClass} />
-        </div>
-
-        <div>
-          <label htmlFor="res-email" className={labelClass}>Email</label>
-          <input id="res-email" type="email" name="email" required autoComplete="email" inputMode="email" className={inputClass} />
-        </div>
-
-        <div>
-          <label htmlFor="res-phone" className={labelClass}>Phone</label>
-          <input
-            id="res-phone"
-            type="tel"
-            name="phone"
-            placeholder="(209) 555-0000"
-            required
-            autoComplete="tel"
-            inputMode="tel"
-            className={inputClass}
-          />
-        </div>
-
         {!selectedEvent && (
           <>
             <div>
@@ -154,6 +130,30 @@ function ReservationForm() {
         </div>
 
         <div className="sm:col-span-2">
+          <label htmlFor="res-name" className={labelClass}>Full name</label>
+          <input id="res-name" type="text" name="name" required autoComplete="name" className={inputClass} />
+        </div>
+
+        <div>
+          <label htmlFor="res-email" className={labelClass}>Email</label>
+          <input id="res-email" type="email" name="email" required autoComplete="email" inputMode="email" className={inputClass} />
+        </div>
+
+        <div>
+          <label htmlFor="res-phone" className={labelClass}>Phone</label>
+          <input
+            id="res-phone"
+            type="tel"
+            name="phone"
+            placeholder="(209) 555-0123"
+            required
+            autoComplete="tel"
+            inputMode="tel"
+            className={inputClass}
+          />
+        </div>
+
+        <div className="sm:col-span-2">
           <label htmlFor="res-special-requests" className={labelClass}>
             Special requests or dietary needs
           </label>
@@ -165,25 +165,12 @@ function ReservationForm() {
           />
         </div>
 
-        <div className="sm:col-span-2">
-          <label htmlFor="res-referral" className={labelClass}>How did you hear about us?</label>
-          <select id="res-referral" name="referral" defaultValue="" className={selectClass}>
-            <option value="">Select one</option>
-            <option value="Google search">Google search</option>
-            <option value="Instagram">Instagram</option>
-            <option value="Friend or family">Friend or family</option>
-            <option value="Food press">Food press</option>
-            <option value="Walked by">Walked by</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
         <div className="pt-2 sm:col-span-2">
           <button
             type="submit"
             className="min-h-[52px] w-full rounded-full bg-gold py-4 font-sans text-base font-semibold text-forest transition-all duration-300 hover:scale-[1.01] hover:bg-gold/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2"
           >
-            {selectedEvent ? 'Request Seats' : 'Reserve a Table'}
+            {selectedEvent ? 'Request seats' : 'Request this table'}
           </button>
           <p className="mt-4 font-sans text-sm leading-relaxed text-fog-dark">
             We confirm every request within 2 hours during business hours. For
