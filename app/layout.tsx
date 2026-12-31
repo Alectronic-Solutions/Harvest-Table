@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import SeasonalStrip from '@/components/SeasonalStrip';
 import Navbar from '@/components/Navbar';
@@ -13,19 +13,24 @@ import DemoNotice from './DemoNotice';
 import { SITE_URL, asset, pageUrl } from '@/lib/basePath';
 
 // Display face for headings only.
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['600'],
+const cormorant = localFont({
+  src: [
+    { path: './fonts/cormorant-garamond.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-cormorant',
   display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 });
 
 // Body face for all UI and paragraph text.
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const dmSans = localFont({
+  src: [
+    { path: './fonts/dm-sans.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/dm-sans.woff2', weight: '500', style: 'normal' },
+  ],
   variable: '--font-dm-sans',
   display: 'swap',
+  adjustFontFallback: 'Arial',
 });
 
 const DEFAULT_TITLE = 'Harvest Table | Farm-to-Table Restaurant in Lodi, CA';
