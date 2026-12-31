@@ -57,6 +57,12 @@ export default function PrivacyPolicyPage() {
                 map on our home and contact pages. Google may set its own cookies when the map loads.
               </li>
               <li>
+                <strong className="font-medium text-forest">Cloudflare</strong> runs the AI model
+                that answers questions in the chat. We do not save chat conversations. To prevent
+                abuse we count messages per visitor, using a scrambled form of the IP address that is
+                erased daily.
+              </li>
+              <li>
                 <strong className="font-medium text-forest">GitHub Pages</strong> hosts this website
                 and may log basic request data such as IP address for security.
               </li>
