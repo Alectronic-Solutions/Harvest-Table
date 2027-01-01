@@ -1,6 +1,6 @@
 'use client';
 
-// The home page opening. One dinner table, sixty miles long, with a place set
+// Under the opening film. One dinner table, sixty miles long, with a place set
 // for each farm at its real distance from the kitchen. Scrolling walks along it:
 // a real photo with depth (public/photos/table), and the card names each farm passed.
 import Link from 'next/link';
@@ -36,20 +36,19 @@ export default function LongTable() {
   const farm = PLACES[now];
 
   return (
-    <section ref={track} aria-labelledby="hero-heading" className={css.track}>
+    <section ref={track} aria-labelledby="table-heading" className={css.track}>
       <div className={css.stage}>
-        <PhotoScene handle={scene} dir="table" width={1900} height={1266} at={[0.5, 0.24]} atPhone={[0.5, 0.2]} aim path={walk} className={css.scene} />
+        <PhotoScene lazy handle={scene} dir="table" width={1900} height={1266} at={[0.5, 0.24]} atPhone={[0.5, 0.2]} aim path={walk} className={css.scene} />
 
         <div className={css.words}>
-          <h1 id="hero-heading" className="font-display text-[3.1rem] font-semibold leading-[0.95] text-linen sm:text-7xl lg:text-[5.75rem]">
+          <h2 id="table-heading" className="font-display text-[3.1rem] font-semibold leading-[0.95] text-linen sm:text-7xl lg:text-[5.75rem]">
             Our table is sixty miles long
-          </h1>
+          </h2>
           <p className="mt-5 max-w-md font-sans text-base leading-relaxed text-linen/90 md:text-lg">
-            Dinner in downtown Lodi. Nothing on your plate comes from farther than that, and the menu names the farm.
+            Nothing on your plate comes from farther than that, and the menu names the farm. Walk it with us.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <ButtonLink href="/reservations" tone="dark">Reserve a table</ButtonLink>
-            <ButtonLink href="/menu" variant="outline" tone="dark" className="max-sm:hidden">See the menu</ButtonLink>
+            <ButtonLink href="/farmers" variant="outline" tone="dark">Meet the farmers</ButtonLink>
           </div>
           <p className="mt-5 hidden font-sans text-base text-linen/90 lg:block">
             Dinner Tuesday to Saturday, brunch Sunday.<br />
