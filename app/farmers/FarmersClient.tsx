@@ -12,6 +12,7 @@ import { FARMERS, FEATURED_FARMERS, PARTNER_FARMERS, type Farmer } from "@/data/
 import { dishesFromFarm } from "@/data/menu"
 import SetTable from "@/components/table/SetTable"
 import { ButtonLink } from "@/components/ui/Button"
+import css from '@/components/sections/alive.module.css'
 
 function DishesFromFarm({ farmId }: { farmId: string }) {
   const dishes = dishesFromFarm(farmId)
@@ -46,7 +47,7 @@ function FeaturedFarmerCard({ farmer, index }: { farmer: Farmer; index: number }
     >
       {/* Image column */}
       <div className={`relative aspect-[4/5] overflow-hidden md:aspect-[3/4] ${imageLeft ? "" : "md:order-2"}`}>
-        <div className="absolute inset-[-20px]">
+        <div className={`${css.frame} absolute inset-0`}>
           <Image
             src={asset(farmer.image ?? "")}
             alt={`${farmer.name} of ${farmer.farm} in ${farmer.location}`}
@@ -67,6 +68,7 @@ function FeaturedFarmerCard({ farmer, index }: { farmer: Farmer; index: number }
         <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-sm text-fog-dark">
           {farmer.location}, {farmer.distanceMiles} miles away. With us since {farmer.partnerSince}.
         </p>
+        <span className={`${css.road} mt-4 max-w-md`} style={{ '--miles': farmer.distanceMiles } as React.CSSProperties} aria-hidden="true"><i /><b /></span>
 
         <p className="mt-6 max-w-md text-left font-sans text-base leading-relaxed text-fog-dark">
           {farmer.story}
