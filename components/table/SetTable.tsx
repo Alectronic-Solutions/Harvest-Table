@@ -1,34 +1,37 @@
 'use client';
 
-// The top of every inside page: a corner of the table with that page's food on
-// it. The view drops from overhead as you scroll. On the reservations page it is
-// a round table with a place set for each guest. Pictures: public/scenes/set.
+// The top of every inside page: a photo that belongs to it. The camera moves in a
+// little as you scroll. On the reservations page the table follows the party size.
 import { useCallback, useEffect, useRef, type ReactNode } from 'react';
-import { SceneFrames, type SceneHandle } from './SceneFrames';
+import type { Path } from '@/lib/photo-gl';
+import { PhotoScene, type PhotoHandle } from './PhotoScene';
 import css from './table.module.css';
 import { useProgress } from './useProgress';
 
-const SHOTS = 10;
-const MOST_GUESTS = 9;
+/** Where each page's photo sits in public/photos/set. "party" has three: two people, four, and a long table. */
+const PHOTO = { menu: 0, events: 1, about: 2, contact: 3, farmers: 4, party: 5 };
+const lean: Path = (_, p) => ({ z: 0.3 * p, zoom: 1.02 + 0.08 * p });
 
 export default function SetTable({ title, children, scene }: {
   title: string;
   children?: ReactNode;
   /** "party" follows the party size picked in the form below. */
-  scene: 'menu' | 'events' | 'about' | 'contact' | 'farmers' | 'party';
+  scene: keyof typeof PHOTO;
 }) {
   const box = useRef<HTMLElement>(null);
-  const picture = useRef<SceneHandle>(null);
+  const picture = useRef<PhotoHandle>(null);
+  const shown = useRef(0);
   const party = scene === 'party';
-  const onChange = useCallback((p: number) => { if (!party) picture.current?.to(p * (SHOTS - 1)); }, [party]);
+  const onChange = useCallback((p: number) => { picture.current?.to(shown.current, p); }, []);
   useProgress(box, onChange);
   useEffect(() => {
     if (!party) return;
     const onPick = (e: Event) => {
       const el = e.target as HTMLSelectElement;
       if (el.name !== 'party_size') return;
-      const guests = Math.min(MOST_GUESTS, parseInt(el.value, 10) || 4);
-      picture.current?.swap(guests - 1, 0, MOST_GUESTS - 1);
+      const guests = parseInt(el.value, 10) || 2;
+      shown.current = guests < 3 ? 0 : guests < 6 ? 1 : 2;
+      picture.current?.to(shown.current);
     };
     document.addEventListener('change', onPick);
     return () => document.removeEventListener('change', onPick);
@@ -42,7 +45,7 @@ export default function SetTable({ title, children, scene }: {
           {children ? <div className="mt-5 max-w-md font-sans text-base leading-relaxed text-linen/90 md:text-lg print:text-ink">{children}</div> : null}
         </div>
       </div>
-      <SceneFrames key={scene} handle={picture} dir={`set/${scene}`} count={party ? MOST_GUESTS : SHOTS} first={party ? 3 : 0} phoneStep={1} width={960} height={864} className={`${css.corner} print:hidden`} />
+      <PhotoScene handle={picture} dir="set" from={PHOTO[scene]} count={party ? 3 : 1} width={1300} height={1000} path={lean} phone="(max-width: 767px)" className={`${css.corner} print:hidden`} />
     </section>
   );
 }

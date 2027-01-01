@@ -143,7 +143,11 @@ export default function Navbar() {
             type="button"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
+            onClick={(e) => {
+              // The bars above the header may still be showing, so the menu starts at the header's real bottom edge.
+              document.documentElement.style.setProperty('--menu-top', `${e.currentTarget.closest('header')?.getBoundingClientRect().bottom ?? 0}px`);
+              setMenuOpen((v) => !v);
+            }}
             className="-mr-2 flex h-12 w-12 items-center justify-center lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-linen"
           >
             <span className="relative block h-[14px] w-6">
@@ -184,7 +188,7 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="fixed inset-0 top-16 z-40 flex flex-col bg-forest pb-10 pt-8 shadow-[0_24px_60px_rgba(0,0,0,0.35)] md:top-20 lg:hidden"
+              className="fixed inset-0 top-[var(--menu-top,4rem)] z-40 flex flex-col bg-forest pb-10 pt-8 shadow-[0_24px_60px_rgba(0,0,0,0.35)] lg:hidden"
             >
               <ul className="flex flex-1 flex-col justify-center gap-1 px-8">
                 {LINKS.map((link, i) => (

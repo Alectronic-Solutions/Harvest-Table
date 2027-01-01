@@ -11,6 +11,7 @@ import MobileReserveBar from '@/components/MobileReserveBar';
 import { CONTACT } from '@/data/restaurant';
 import DemoNotice from './DemoNotice';
 import { SITE_URL, asset, pageUrl } from '@/lib/basePath';
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
 
 // Display face for headings only.
 const cormorant = localFont({
@@ -88,12 +89,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${dmSans.variable}`}
-    >
+      className={`${cormorant.variable} ${dmSans.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
+      </head>
       <body id="top">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+        <SampleBar />
         <MotionProvider>
           <SeasonalStrip />
           <Navbar />

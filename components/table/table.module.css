@@ -1,26 +1,23 @@
-/* The table is a set of rendered pictures. The scroll position picks one. */
-.track { position: relative; height: 340vh; background: #1d2a1f; }
-.stage { position: sticky; top: var(--nav-height); height: calc(100vh - var(--nav-height)); height: calc(100svh - var(--nav-height)); min-height: 34rem; overflow: hidden; color: #f0ebe1; background: radial-gradient(60% 45% at 66% 42%, #4a5a3f, #0000), linear-gradient(#141d16, #2c3b2d 46%, #1d2a1f); }
-.stage .scene { position: absolute; left: 50%; bottom: 0; width: 100%; height: 72%; transform: translateX(-50%); }
-.scene picture { display: contents; }
-.scene img, .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+/* A real table, photographed. The scroll position moves the camera. */
+.track { position: relative; height: 300vh; background: #0b0d0a; }
+.stage { position: sticky; top: var(--nav-height); height: calc(100vh - var(--nav-height)); height: calc(100svh - var(--nav-height)); min-height: 34rem; overflow: hidden; color: #f0ebe1; background: #0b0d0a; }
+.stage .scene { position: absolute; left: 50%; bottom: 0; width: 100%; height: 72%; transform: translateX(-50%); -webkit-mask-image: linear-gradient(#0000, #000 24%); mask-image: linear-gradient(#0000, #000 24%); }
 .words { position: relative; z-index: 2; padding: 1.75rem 1.25rem 0; }
 .now { position: absolute; z-index: 3; left: 1.25rem; right: 5.5rem; bottom: 7rem; display: flex; align-items: center; gap: 0.8rem; padding: 0.6rem 0.9rem; min-height: 5.5rem; background: #f0ebe1; color: #2c3b2d; }
 
 /* Inside pages */
-.top { position: relative; overflow: hidden; padding-bottom: 14rem; background: radial-gradient(60% 90% at 78% 50%, #46573c, #0000), #1d2a1f; }
-.top .corner { position: absolute; left: 50%; bottom: -4.5rem; width: 26rem; transform: translateX(-50%); }
+.top { position: relative; overflow: hidden; padding-bottom: 17rem; background: #14190f; }
+.top .corner { position: absolute; inset: auto 0 0; height: 18rem; -webkit-mask-image: linear-gradient(#0000, #000 30%); mask-image: linear-gradient(#0000, #000 30%); }
 
 @media (min-width: 768px) {
   .now { left: 2rem; right: auto; bottom: 3.75rem; padding: 0.9rem 1.5rem; }
   .words { padding: 2rem 2rem 0; }
   .top { min-height: 27rem; padding-bottom: 0; display: flex; align-items: center; }
-  .top .corner { left: auto; right: -2%; bottom: auto; top: 50%; width: min(41rem, 58%); transform: translateY(-50%); }
+  .top .corner { inset: 0 0 0 auto; width: 62%; height: auto; -webkit-mask-image: linear-gradient(90deg, #0000, #000 45%); mask-image: linear-gradient(90deg, #0000, #000 45%); }
 }
 @media (min-width: 1024px) {
-  .stage .scene { left: auto; right: 0; width: 66%; height: 100%; transform: none; -webkit-mask-image: linear-gradient(90deg, #0000, #000 22%); mask-image: linear-gradient(90deg, #0000, #000 22%); }
+  .stage .scene { left: auto; right: 0; width: 78%; height: 100%; transform: none; -webkit-mask-image: linear-gradient(90deg, #0000, #000 38%); mask-image: linear-gradient(90deg, #0000, #000 38%); }
   .words { width: min(32rem, 42vw); margin-left: max(2rem, calc(50vw - 600px)); padding: 0; position: absolute; top: 8vh; }
   .now { left: max(2rem, calc(50vw - 600px)); }
 }
-@media (min-width: 1280px) { .top .corner { right: calc(50vw - 660px); } }
 @media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: relative; top: 0; } }
