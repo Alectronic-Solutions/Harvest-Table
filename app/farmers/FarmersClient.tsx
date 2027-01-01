@@ -52,7 +52,7 @@ function FeaturedFarmerCard({ farmer, index }: { farmer: Farmer; index: number }
             alt={`${farmer.name} of ${farmer.farm} in ${farmer.location}`}
             fill
             className="object-cover object-top"
-            sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 720px, (min-width: 768px) 70vw, 145vw"
           />
         </div>
       </div>
