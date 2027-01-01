@@ -2,6 +2,7 @@
 // Hours, address with directions, phone, parking, and a lazy-loaded map.
 
 import Image from 'next/image';
+import css from './alive.module.css';
 import { asset } from '@/lib/basePath';
 import { CONTACT, HOURS, PHONE_HREF } from '@/data/restaurant';
 
@@ -51,8 +52,8 @@ export default function VisitStrip() {
         </div>
 
         <div className="md:col-span-7">
-          <div className="relative h-[300px] overflow-hidden md:h-full md:min-h-[440px]">
-            <Image src={asset('/images/restaurant-interior.webp')} alt="Evening light through the front windows of the dining room" fill className="object-cover" sizes="(min-width: 768px) 58vw, 100vw" />
+          <div className={`${css.frame} relative h-[300px] md:h-full md:min-h-[440px]`}>
+            <Image src={asset('/images/window-table.webp')} alt="A table for two at the window after dark" fill className="object-cover" sizes="(min-width: 768px) 58vw, 100vw" />
           </div>
         </div>
       </div>

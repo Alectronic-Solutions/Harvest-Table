@@ -157,8 +157,8 @@ export default function Footer() {
             </a>
           </p>
         </div>
-        <p className="mt-4 pb-14 pr-16 font-sans text-sm leading-relaxed text-linen/80 min-[1600px]:pb-0">
-          Room and table photos from Pexels, by Rachel Claire, Max Griss, Miguel Rivera, Matheus Bertelli, cottonbro studio and Kampus Production.
+        <p className="mx-auto mt-4 max-w-content px-5 pb-14 pr-20 font-sans text-sm leading-relaxed text-linen/80 md:px-8 md:pr-20 min-[1600px]:pb-0">
+          Room and table photos from Pexels, by Rachel Claire, Max Griss, Miguel Rivera, Matheus Bertelli, cottonbro studio, Efnan Yılmaz and Kampus Production.
         </p>
       </div>
 

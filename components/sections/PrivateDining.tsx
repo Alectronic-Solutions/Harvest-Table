@@ -1,13 +1,14 @@
 // One job: private dining. Photo on one side, the facts on the other.
 import Image from 'next/image';
+import css from './alive.module.css';
 import { asset } from '@/lib/basePath';
 import { ButtonLink } from '@/components/ui/Button';
 
 export default function PrivateDining() {
   return (
     <section aria-labelledby="private-heading" className="bg-forest text-linen md:grid md:grid-cols-2">
-      <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[38rem]">
-        <Image src={asset('/images/restaurant-interior.webp')} alt="The private dining room set for an intimate event" fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
+      <div className={`${css.frame} relative aspect-[4/3] md:aspect-auto md:min-h-[38rem]`}>
+        <Image src={asset('/images/back-room.webp')} alt="A long wooden table set for a candlelit dinner" fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
       </div>
       <div className="flex flex-col justify-center px-5 py-14 md:px-14 md:py-20">
         <h2 id="private-heading" className="font-display text-5xl font-semibold leading-none md:text-7xl">The back room is yours for the night</h2>

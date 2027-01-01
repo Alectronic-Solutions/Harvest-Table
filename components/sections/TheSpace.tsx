@@ -1,5 +1,6 @@
 // One job: show the room. One big photo and four smaller ones, uncropped by effects.
 import Image from 'next/image';
+import css from './alive.module.css';
 import { asset } from '@/lib/basePath';
 
 const PHOTOS = [
@@ -20,8 +21,8 @@ export default function TheSpace() {
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-12">
-          {PHOTOS.map((p) => (
-            <div key={p.src} className={`relative overflow-hidden ${p.box}`}>
+          {PHOTOS.map((p, i) => (
+            <div key={p.src} className={`${css.dusk} relative overflow-hidden ${p.box}`} style={{ '--i': i } as React.CSSProperties}>
               <Image src={asset(`/images/${p.src}.webp`)} alt={p.alt} fill className="object-cover" sizes={p.sizes} />
             </div>
           ))}
