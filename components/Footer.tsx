@@ -96,7 +96,7 @@ export default function Footer() {
 
           {/* Col 4: Visit + social */}
           <div className="flex flex-col items-center pt-10 text-center md:items-start md:pt-0 md:text-left">
-            <h2 className="font-sans text-base font-medium text-gold">Visit us</h2>
+            <h2 className="font-sans text-base font-medium text-gold">Reservations</h2>
             <Link
               href="/reservations"
               className="mt-4 inline-flex min-h-[48px] items-center rounded-full bg-gold px-6 py-2.5 font-sans text-base font-semibold text-forest transition-opacity hover:opacity-90"
@@ -112,7 +112,7 @@ export default function Footer() {
       <div>
         <div className="mx-auto flex max-w-content flex-col items-center gap-4 px-5 py-6 md:px-8 lg:flex-row lg:justify-between lg:gap-0">
           <p className="font-sans text-sm text-linen/80">
-            &copy; {new Date().getFullYear()} {CONTACT.name}. All rights reserved.
+            &copy; {new Date().getFullYear()} {CONTACT.name}. 
           </p>
 
           {/* Legal links */}

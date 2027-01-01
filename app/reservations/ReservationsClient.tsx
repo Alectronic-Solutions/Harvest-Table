@@ -285,7 +285,7 @@ export default function ReservationsClient() {
                   Private dining
                 </h2>
                 <p className="mt-2 font-sans text-base leading-relaxed text-linen/90">
-                  Our private room seats up to 24 guests with a custom menu and a dedicated server.
+                  Our private room seats up to 24 guests with its own menu and its own server.
                 </p>
                 <Link
                   href="/contact/?inquiry=private-dining"

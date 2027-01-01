@@ -154,16 +154,16 @@ export default function FarmersClient() {
         <div
         >
           <h2 className="mx-auto max-w-2xl font-display text-4xl font-normal leading-snug text-linen">
-            We visit every farm before we put it on the menu. No exceptions.
+            We walk every farm before its name goes on the menu.
           </h2>
           <p className="mx-auto mt-4 max-w-lg font-sans text-base leading-relaxed text-linen/75">
             If you want to know where a specific ingredient comes from, ask your server. They will
             know the answer.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <ButtonLink href="/menu" tone="dark">See the Menu</ButtonLink>
+            <ButtonLink href="/menu" tone="dark">See the menu</ButtonLink>
             <ButtonLink href="/contact/?inquiry=farm-partnership" variant="outline" tone="dark">
-              Become a Farm Partner
+              Sell to our kitchen
             </ButtonLink>
           </div>
         </div>

@@ -31,7 +31,7 @@ function WaitlistForm({ event }: { event: Event }) {
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} className={buttonClasses('outline')}>
-        Join the Waitlist
+        Join the waitlist
       </button>
     );
   }
@@ -52,7 +52,7 @@ function WaitlistForm({ event }: { event: Event }) {
         className="min-h-[48px] flex-1 rounded-full border border-fog/40 bg-transparent px-5 font-sans text-sm text-ink placeholder:text-fog-dark/70 focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark"
       />
       <button type="submit" className={buttonClasses('primary')}>
-        Notify Me
+        Tell me when it opens
       </button>
     </form>
   );
@@ -172,7 +172,7 @@ function NewsletterStrip() {
     <section aria-labelledby="newsletter-heading" className="bg-forest py-16 md:py-20" data-hide-mobile-bar>
       {modal}
       <div className="mx-auto max-w-2xl px-5 text-center">
-        <h2 id="newsletter-heading" className="font-display text-4xl font-normal text-linen">Be the first to know</h2>
+        <h2 id="newsletter-heading" className="font-display text-4xl font-normal text-linen">Dinner dates by email</h2>
         <p className="mt-3 font-sans text-sm text-linen/75">
           Events sell out quickly. We announce new dinners to our list before anyone else.
         </p>
@@ -191,7 +191,7 @@ function NewsletterStrip() {
             className="min-h-[48px] flex-1 rounded-full border border-linen/30 bg-transparent px-5 font-sans text-sm text-linen placeholder:text-linen/50 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-forest"
           />
           <button type="submit" className={buttonClasses('primary', 'dark')}>
-            Notify Me
+            Tell me when it opens
           </button>
         </form>
         <p className="mt-4 font-sans text-sm text-linen/80">

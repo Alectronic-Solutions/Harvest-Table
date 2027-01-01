@@ -14,6 +14,7 @@ export default function DemoNotice() {
         lineHeight: 1.5,
         padding: "10px 16px",
         textAlign: "center",
+        overflow: "clip",
         fontFamily: "system-ui, sans-serif",
       }}
     >
@@ -24,7 +25,7 @@ export default function DemoNotice() {
           color: "inherit",
           textDecoration: "underline",
           display: "inline-block",
-          padding: "15px 2px",
+          padding: "15px 0",
           margin: "-15px 0",
         }}
       >

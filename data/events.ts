@@ -105,7 +105,7 @@ export const EVENTS: Event[] = [
     seats: 24,
     seatsRemaining: 24,
     description:
-      'Our private dining room seats up to 24 guests with a fully custom menu, dedicated server, and curated wine list. Available for rehearsal dinners, corporate gatherings, milestone birthdays, and full buyouts. Inquire at least three weeks in advance.',
+      'Our private dining room seats up to 24 guests with its own menu, its own server and wines picked to match. Available for rehearsal dinners, corporate gatherings, milestone birthdays, and full buyouts. Inquire at least three weeks in advance.',
     image: '/images/restaurant-interior.webp',
     imageAlt: 'The private dining room set for an intimate event',
     category: 'private',

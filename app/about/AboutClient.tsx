@@ -66,8 +66,8 @@ function OriginStory() {
             </p>
             <p className="font-sans text-base leading-relaxed text-fog-dark">
               We now buy from {FARMERS.length} farms and makers. We seat forty guests a night for
-              dinner Tuesday through Saturday, plus Sunday brunch. We have never put a dish on the
-              menu that we were not proud of. We intend to keep it that way.
+              dinner Tuesday through Saturday, plus Sunday brunch. When a farm has nothing ready, the dish
+              comes off the menu until it does.
             </p>
           </div>
 

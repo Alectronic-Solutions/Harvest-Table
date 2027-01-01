@@ -23,9 +23,9 @@ export const GEO = { latitude: 38.1341, longitude: -121.2722 }
 export const PRICE_RANGE = "$$$"
 
 export const HOURS = [
-  { day: "Tuesday – Thursday", time: "5:00 pm – 9:00 pm" },
-  { day: "Friday – Saturday", time: "5:00 pm – 10:00 pm" },
-  { day: "Sunday", time: "10:00 am – 2:00 pm (Brunch)" },
+  { day: "Tuesday to Thursday", time: "5:00 pm to 9:00 pm" },
+  { day: "Friday to Saturday", time: "5:00 pm to 10:00 pm" },
+  { day: "Sunday", time: "10:00 am to 2:00 pm (Brunch)" },
   { day: "Monday", time: "Closed" },
 ]
 
