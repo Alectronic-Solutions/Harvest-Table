@@ -7,7 +7,7 @@
 import Image from 'next/image';
 import { asset } from '@/lib/basePath';
 import { useEffect, useRef, useState } from 'react';
-import { MENU, DIETARY_LABELS, type DietaryFlag } from '@/data/menu';
+import { MENU, type DietaryFlag } from '@/data/menu';
 import { CURRENT_SEASON, MENU_UPDATED } from '@/data/restaurant';
 import { ButtonLink } from '@/components/ui/Button';
 import SetTable from '@/components/table/SetTable';
@@ -69,11 +69,40 @@ function SectionNav({ activeId }: { activeId: string }) {
   );
 }
 
-// ── Dietary key: shown before the dishes so the codes are decoded as they are read ──
+// ── Dietary filter ──
 
-function DietaryKey() {
+const DIETS: { id: DietaryFlag | 'all'; label: string }[] = [
+  { id: 'all', label: 'Everything' },
+  { id: 'V', label: 'Vegetarian' },
+  { id: 'VE', label: 'Vegan' },
+  { id: 'GF', label: 'Gluten-free' },
+];
+
+// A vegan dish is vegetarian too.
+function suits(flags: DietaryFlag[] | undefined, diet: DietaryFlag | 'all') {
+  if (diet === 'all') return true;
+  return !!flags?.includes(diet) || (diet === 'V' && !!flags?.includes('VE'));
+}
+
+function DietaryFilter({ diet, onPick, shown, total }: { diet: DietaryFlag | 'all'; onPick: (d: DietaryFlag | 'all') => void; shown: number; total: number }) {
   return (
-    <div className="print-hide bg-linen px-5 py-4 md:px-8">
+    <div className="print-hide bg-linen px-5 pb-2 pt-10 md:px-8">
+      <div className="mx-auto max-w-3xl">
+        <fieldset>
+          <legend className="font-display text-2xl font-semibold text-forest">What can you eat?</legend>
+          <div className="mt-4 flex flex-wrap gap-x-7 gap-y-1">
+            {DIETS.map((d) => (
+              <label key={d.id} className="flex min-h-12 cursor-pointer items-center gap-3 font-sans text-lg text-ink">
+                <input type="radio" name="diet" checked={diet === d.id} onChange={() => onPick(d.id)} className="h-5 w-5 accent-forest" />
+                {d.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <p role="status" className="mt-2 font-sans text-base text-fog-dark">
+          {diet === 'all' ? `All ${total} dishes` : `${shown} of ${total} dishes, as they are written`}. Tell us about allergies when you reserve.
+        </p>
+      </div>
     </div>
   );
 }
@@ -134,6 +163,8 @@ function BottomCta() {
 
 export default function MenuClient() {
   const [activeId, setActiveId] = useState(MENU[0].id);
+  const [diet, setDiet] = useState<DietaryFlag | 'all'>('all');
+  const menu = MENU.map((s) => ({ ...s, items: s.items.filter((i) => suits(i.dietaryFlags, diet)) }));
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
@@ -160,8 +191,8 @@ export default function MenuClient() {
     <>
       <MenuHero />
       <SectionNav activeId={activeId} />
-      <DietaryKey />
-      {MENU.map((section, i) => (
+      <DietaryFilter diet={diet} onPick={setDiet} shown={menu.reduce((n, s) => n + s.items.length, 0)} total={MENU.reduce((n, s) => n + s.items.length, 0)} />
+      {menu.map((section, i) => (
         <MenuSection key={section.id} section={section} isEven={i % 2 === 0} />
       ))}
       <DrinksNote />

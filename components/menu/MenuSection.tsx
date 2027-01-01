@@ -63,6 +63,10 @@ export default function MenuSection({ section, isEven }: Props) {
           <div className="flex-1 border-t border-fog/25" />
         </div>
 
+        {section.items.length === 0 && (
+          <p className="font-sans text-lg text-fog-dark">Nothing here is marked for that tonight. Most dishes can be changed if you tell us when you reserve.</p>
+        )}
+
         {/* Item list */}
         <ul
           className="divide-y divide-fog/15"
