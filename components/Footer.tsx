@@ -129,6 +129,12 @@ export default function Footer() {
             >
               Terms of Service
             </Link>
+            <Link
+              href="/accessibility"
+              className="inline-flex min-h-12 items-center font-sans text-sm text-linen/80 transition-colors hover:text-gold"
+            >
+              Accessibility
+            </Link>
           </div>
 
           {/* Centered back-to-top with ornament */}

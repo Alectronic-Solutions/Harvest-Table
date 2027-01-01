@@ -21,3 +21,10 @@
   .now { left: max(2rem, calc(50vw - 600px)); }
 }
 @media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: relative; top: 0; } }
+/* A short laptop screen: smaller words, and the farm card moves off them to the right. */
+@media (min-width: 768px) and (max-height: 800px) {
+  .stage { min-height: 27rem; }
+  .words { top: 1.5rem; }
+  .words h1 { font-size: 4rem; }
+  .now { left: auto; right: 14.5rem; bottom: 4.5rem; }
+}
