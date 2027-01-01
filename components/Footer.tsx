@@ -22,7 +22,7 @@ export default function Footer() {
 
       {/* Main grid */}
       <div className="mx-auto max-w-content px-5 py-16 md:px-8">
-        <div className="grid grid-cols-1 gap-0 md:grid-cols-4 md:gap-10">
+        <div className="grid grid-cols-1 gap-0 md:grid-cols-2 md:gap-10 lg:grid-cols-4">
 
           {/* Col 1: Brand */}
           <div className="flex flex-col items-center pb-10 text-center md:items-start md:pb-0 md:text-left">
@@ -110,7 +110,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div>
-        <div className="mx-auto flex max-w-content flex-col items-center gap-4 px-5 py-6 md:flex-row md:justify-between md:gap-0 md:px-8">
+        <div className="mx-auto flex max-w-content flex-col items-center gap-4 px-5 py-6 md:px-8 lg:flex-row lg:justify-between lg:gap-0">
           <p className="font-sans text-sm text-linen/80">
             &copy; {new Date().getFullYear()} {CONTACT.name}. All rights reserved.
           </p>
@@ -157,7 +157,7 @@ export default function Footer() {
             </a>
           </p>
         </div>
-        <p className="mx-auto mt-4 max-w-content px-5 pb-14 pr-20 font-sans text-sm leading-relaxed text-linen/80 md:px-8 md:pr-20 min-[1600px]:pb-0">
+        <p className="mx-auto mt-4 max-w-content px-5 pb-20 text-center font-sans text-sm leading-relaxed text-linen/80 md:px-8 lg:pb-14 lg:pr-20 lg:text-left min-[1600px]:pb-0">
           Room and table photos from Pexels, by Rachel Claire, Max Griss, Miguel Rivera, Matheus Bertelli, cottonbro studio, Efnan Yılmaz and Kampus Production.
         </p>
       </div>

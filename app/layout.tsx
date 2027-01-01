@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import './reveal.css';
+import './lines.css';
 import SeasonalStrip from '@/components/SeasonalStrip';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
