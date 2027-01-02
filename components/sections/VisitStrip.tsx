@@ -45,7 +45,7 @@ export default function VisitStrip() {
 
           <p className="mt-6 max-w-sm text-left font-sans text-base leading-relaxed text-fog-dark">
             <span className="font-medium text-forest">Parking:</span> free street
-            parking on Main after 5 pm, and a public lot on Sacramento Street two
+            parking on Harvest Lane after 5 pm, and a public lot on Sacramento Street two
             minutes away.
           </p>
 

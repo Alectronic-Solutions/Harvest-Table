@@ -14,6 +14,7 @@ import { AnimatePresence, m } from 'framer-motion';
 import { asset } from '@/lib/basePath';
 import { CONTACT, PHONE_HREF } from '@/data/restaurant';
 import { useFocusTrap } from '@/lib/useFocusTrap';
+import { useInertBehind } from '@/components/useInertBehind';
 
 const LINKS = [
   { label: 'Menu', href: '/menu' },
@@ -34,6 +35,7 @@ export default function Navbar() {
   const dialogRef = useRef<HTMLDivElement>(null);
   // Keep Tab inside the open menu (plus the hamburger, which closes it).
   useFocusTrap([menuButtonRef, dialogRef], menuOpen);
+  useInertBehind(menuOpen, () => [menuButtonRef.current?.closest('header'), dialogRef.current]);
   const pathname = usePathname();
   const isActive = (href: string) => pathname?.replace(/\/$/, '').endsWith(href) ?? false;
 
@@ -181,9 +183,8 @@ export default function Navbar() {
           {menuOpen && (
             <m.div
               ref={dialogRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Mobile navigation"
+              role="navigation"
+              aria-label="Mobile"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

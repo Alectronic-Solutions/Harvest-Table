@@ -4,7 +4,7 @@
 // touches it, so the stylesheet's own value stands.
 import { useEffect, type RefObject } from 'react';
 
-export function useProgress(box: RefObject<HTMLElement>, onChange?: (p: number) => void) {
+export function useProgress(box: RefObject<HTMLElement | null>, onChange?: (p: number) => void) {
   useEffect(() => {
     const el = box.current;
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

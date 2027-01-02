@@ -130,7 +130,7 @@ function ValuesSection() {
 // ── Timeline ──────────────────────────────────────────────────────────────────
 
 const MILESTONES = [
-  { year: '2019', text: 'Opened on Main Street with eight tables and two farm partners down the road.' },
+  { year: '2019', text: 'Opened on Harvest Lane with eight tables and two farm partners down the road.' },
   { year: '2021', text: 'Grew to forty seats and started buying whole animals from local ranches.' },
   { year: '2023', text: 'Opened the private dining room and hosted our first dinner in the vineyard.' },
   { year: 'Today', text: `${FARMERS.length} farm partners, all within 60 miles of the kitchen.` },

@@ -8,7 +8,7 @@ import { asset } from '@/lib/basePath';
 import { useState } from 'react';
 import type { Event } from '@/data/events';
 import SetTable from '@/components/table/SetTable';
-import { useDemoForm } from '@/components/DemoModal';
+import { useDemoForm } from '@/components/useDemoForm';
 import { ButtonLink, buttonClasses } from '@/components/ui/Button';
 
 // ── Hero ──────────────────────────────────────────────────────────────────────
@@ -24,7 +24,7 @@ function EventsHero() {
 // ── Waitlist (sold-out events) ────────────────────────────────────────────────
 
 function WaitlistForm({ event }: { event: Event }) {
-  const { handleSubmit, modal } = useDemoForm();
+  const { handleSubmit } = useDemoForm();
   const [open, setOpen] = useState(false);
   const inputId = `waitlist-${event.id}`;
 
@@ -38,9 +38,7 @@ function WaitlistForm({ event }: { event: Event }) {
 
   return (
     <form onSubmit={handleSubmit} className="flex max-w-md flex-col gap-3 sm:flex-row">
-      {modal}
       <input type="hidden" name="event" value={event.title} />
-      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <label htmlFor={inputId} className="sr-only">Email for the {event.title} waitlist</label>
       <input
         id={inputId}
@@ -49,7 +47,7 @@ function WaitlistForm({ event }: { event: Event }) {
         required
         autoComplete="email"
         placeholder="your@email.com"
-        className="min-h-[48px] flex-1 rounded-full border border-fog/40 bg-transparent px-5 font-sans text-sm text-ink placeholder:text-fog-dark/70 focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark"
+        className="min-h-[48px] flex-1 rounded-full border border-fog-dark bg-transparent px-5 font-sans text-sm text-ink placeholder:text-fog-dark focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark"
       />
       <button type="submit" className={buttonClasses('primary')}>
         Tell me when it opens
@@ -167,17 +165,15 @@ function PrivateRoom({ event }: { event: Event }) {
 // ── Newsletter strip ──────────────────────────────────────────────────────────
 
 function NewsletterStrip() {
-  const { handleSubmit, modal } = useDemoForm();
+  const { handleSubmit } = useDemoForm();
   return (
     <section aria-labelledby="newsletter-heading" className="bg-forest py-16 md:py-20" data-hide-mobile-bar>
-      {modal}
       <div className="mx-auto max-w-2xl px-5 text-center">
         <h2 id="newsletter-heading" className="font-display text-4xl font-normal text-linen">Dinner dates by email</h2>
         <p className="mt-3 font-sans text-sm text-linen/75">
           Events sell out quickly. We announce new dinners to our list before anyone else.
         </p>
         <form onSubmit={handleSubmit} className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
-          <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
           <label htmlFor="newsletter-email" className="sr-only">
             Email address
           </label>
@@ -188,7 +184,7 @@ function NewsletterStrip() {
             required
             autoComplete="email"
             placeholder="your@email.com"
-            className="min-h-[48px] flex-1 rounded-full border border-linen/30 bg-transparent px-5 font-sans text-sm text-linen placeholder:text-linen/50 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-forest"
+            className="min-h-[48px] flex-1 rounded-full border border-linen/60 bg-transparent px-5 font-sans text-sm text-linen placeholder:text-linen/75 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-forest"
           />
           <button type="submit" className={buttonClasses('primary', 'dark')}>
             Tell me when it opens

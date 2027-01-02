@@ -42,6 +42,11 @@
     scroll-padding-top: calc(var(--nav-height) + 16px);
   }
 
+  /* The menu page has a second sticky row under the navbar. */
+  html:has([data-section-nav]) {
+    scroll-padding-top: calc(var(--nav-height) + 68px);
+  }
+
   /* Keep focused elements clear of the fixed mobile reserve bar (WCAG 2.4.11). */
   @media (max-width: 767px) {
     html {
@@ -266,4 +271,25 @@ html:not([data-sample-bar]) .sample-bar button { display: none; }
 @layer base {
   h1, h2, h3, h4 { text-wrap: balance; }
   p, li, dd { text-wrap: pretty; }
+}
+
+/* The calendar button inside a date field gets the same clear outline as the field. */
+input[type="date"]:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Windows high contrast. The system swaps the colors, so chosen options and filled links need their own marks. */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) :not(svg, svg *, img, input) {
+    background: transparent !important;
+    color: HighlightText !important;
+  }
+  a:is([class*="bg-"], [class*="btn"], [class*="button"]):not(:focus-visible) { outline: 1px solid LinkText; outline-offset: -1px; }
+  :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 2px; }
 }

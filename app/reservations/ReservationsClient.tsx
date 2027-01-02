@@ -14,14 +14,14 @@ import { upcomingEvents } from '@/data/events';
 import { RESERVATION_FAQS } from '@/data/faq';
 import { todayISO, useTimeSlots } from '@/lib/useTimeSlots';
 import SetTable from '@/components/table/SetTable';
-import { useDemoForm } from '@/components/DemoModal';
+import { useDemoForm } from '@/components/useDemoForm';
 
 const TICKETED_EVENTS = upcomingEvents().filter((e) => e.category !== 'private' && !e.soldOut);
 
 const labelClass = 'mb-1 block font-sans text-base font-medium text-fog-dark';
 
 const inputClass =
-  'w-full min-h-[48px] border-0 border-b border-fog/40 bg-transparent py-3 font-sans text-base text-ink transition-colors focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark md:text-sm';
+  'w-full min-h-[48px] border-0 border-b border-fog-dark bg-transparent py-3 font-sans text-base text-ink transition-colors focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark md:text-sm';
 
 const selectClass = `${inputClass} cursor-pointer appearance-none disabled:cursor-not-allowed disabled:opacity-50`;
 
@@ -29,7 +29,7 @@ const selectClass = `${inputClass} cursor-pointer appearance-none disabled:curso
 
 function ReservationForm() {
   const { date, setDate, slots, closedNote, serviceLabel } = useTimeSlots();
-  const { handleSubmit, modal } = useDemoForm({ onReset: () => setDate('') });
+  const { handleSubmit } = useDemoForm({ onReset: () => setDate('') });
   const params = useSearchParams();
   const eventId = params.get('event') ?? '';
   const selectedEvent = TICKETED_EVENTS.find((e) => e.id === eventId);
@@ -38,7 +38,6 @@ function ReservationForm() {
 
   return (
     <>
-      {modal}
       <h2 className="text-left font-display text-4xl font-semibold text-forest">
         {selectedEvent ? `Reserve seats: ${selectedEvent.title}` : 'Request a table'}
       </h2>
@@ -49,7 +48,6 @@ function ReservationForm() {
       </p>
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
         {TICKETED_EVENTS.length > 0 && (
           <div className="sm:col-span-2">
@@ -145,7 +143,6 @@ function ReservationForm() {
             id="res-phone"
             type="tel"
             name="phone"
-            placeholder="(209) 555-0123"
             required
             autoComplete="tel"
             inputMode="tel"
@@ -161,7 +158,7 @@ function ReservationForm() {
             id="res-special-requests"
             name="special_requests"
             rows={3}
-            className="w-full resize-none border-0 border-b border-fog/40 bg-transparent py-3 font-sans text-base text-ink transition-colors focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark md:text-sm"
+            className="w-full resize-none border-0 border-b border-fog-dark bg-transparent py-3 font-sans text-base text-ink transition-colors focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark md:text-sm"
           />
         </div>
 

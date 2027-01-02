@@ -28,7 +28,7 @@ function MenuHero() {
 
 function SectionNav({ activeId }: { activeId: string }) {
   return (
-    <div className="print-hide sticky top-16 z-40 bg-linen/95 backdrop-blur-sm md:top-20">
+    <div data-section-nav className="print-hide sticky top-16 z-40 bg-linen/95 backdrop-blur-sm md:top-20">
       <div className="mx-auto flex h-[52px] max-w-3xl items-center justify-between gap-6 overflow-x-auto px-5 scrollbar-none scroll-fade-end md:px-0">
         <nav aria-label="Menu sections" className="flex min-w-max gap-7 md:gap-8">
           {MENU.map((section) => {

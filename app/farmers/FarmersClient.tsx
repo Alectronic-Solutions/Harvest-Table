@@ -87,7 +87,7 @@ function FeaturedFarmerCard({ farmer, index }: { farmer: Farmer; index: number }
 
 function PartnerRow({ farmer }: { farmer: Farmer }) {
   return (
-    <li id={farmer.id} className="scroll-mt-28 border-b border-fog/15 py-6 text-left">
+    <li id={farmer.id} className="border-b border-fog/15 py-6 text-left">
       <div className="flex flex-col items-start gap-x-4 gap-y-1 md:flex-row md:flex-wrap md:items-baseline md:justify-between">
         <h3 className="font-display text-2xl font-semibold leading-tight text-forest">{farmer.farm}</h3>
         <p className="font-sans text-base font-medium text-fog-dark">

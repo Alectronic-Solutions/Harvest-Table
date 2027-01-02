@@ -24,8 +24,8 @@ export default function SeasonalStrip() {
   }, []);
 
   return (
-    <aside aria-label="Seasonal announcement" className="print-hide flex h-9 items-center justify-center gap-4 bg-forest px-3 md:px-4">
-      <p className="truncate text-center font-sans text-sm text-gold">
+    <aside aria-label="Seasonal announcement" className="print-hide flex min-h-9 items-center justify-center gap-4 bg-forest px-3 py-1 md:px-4">
+      <p className="text-balance text-center font-sans text-sm text-gold">
         {SEASONAL_STRIP_TEXT}
       </p>
       {status && (

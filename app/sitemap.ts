@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { pageUrl } from '@/lib/basePath';
 import { BUILD_DATE } from '@/data/restaurant';
 
+export const dynamic = 'force-static';
+
 const ROUTES: {
   path: string;
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];

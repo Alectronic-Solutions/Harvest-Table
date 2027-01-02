@@ -20,7 +20,7 @@ export default function AccessibilityPage() {
         <div className="mt-10 font-sans text-base leading-relaxed text-ink/80">
           <section className="mb-8">
             <h2 className="font-display text-2xl font-semibold text-forest">What we aim for</h2>
-            <p className="mt-2 [overflow-wrap:anywhere]">Anyone should be able to read the menu and ask for a table on this website. We build it to the Web Content Accessibility Guidelines (WCAG) 2.1, level AA.</p>
+            <p className="mt-2 [overflow-wrap:anywhere]">Anyone should be able to read the menu and ask for a table on this website. We build it to the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. We check it with automated tools, by keyboard alone and in high contrast mode. People who use a screen reader every day have not tested it yet.</p>
           </section>
 
           <section className="mb-8">

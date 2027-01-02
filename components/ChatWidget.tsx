@@ -8,6 +8,7 @@
 import Link from 'next/link';
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { CONTACT, PHONE_HREF } from '@/data/restaurant';
+import { useAskTab } from './useAskTab';
 
 const chatUrl = `${process.env.NEXT_PUBLIC_CHAT_URL || 'https://demo-chat.alecit-b101.workers.dev'}/chat`;
 
@@ -73,7 +74,6 @@ export default function ChatWidget() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
-  const launcherRef = useRef<HTMLButtonElement>(null);
 
   const isPhone = () => window.matchMedia('(max-width: 767px)').matches;
 
@@ -93,6 +93,8 @@ export default function ChatWidget() {
     }
     setOpen(true);
   };
+
+  const { tab, giveBack } = useAskTab(openChat);
 
   const closeChat = () => dialogRef.current?.close();
   const closeOnPhone = () => {
@@ -166,19 +168,9 @@ export default function ChatWidget() {
 
   return (
     <div data-chat className="print-hide">
-      {/* On phones it sits just above the Call and Reserve bar. */}
-      <button
-        ref={launcherRef}
-        type="button"
-        onClick={openChat}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        className={`fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-30 min-h-14 min-w-14 items-center justify-center gap-2 rounded-full border border-gold bg-forest md:min-h-12 md:px-5 font-sans text-base font-medium text-linen shadow-lg hover:bg-ink lg:bottom-6 lg:right-6 ${
-          open ? 'hidden' : 'inline-flex'
-        }`}
-      >
-        <ChatIcon />
-        <span className="sr-only md:not-sr-only">Ask a question</span>
+      {/* A plain text link docked at the bottom. It sits on top of the Call and Reserve bar on phones. */}
+      <button ref={tab} type="button" onClick={openChat} aria-haspopup="dialog" hidden={open} className="ask-tab">
+        Ask a question
       </button>
 
       <dialog
@@ -186,8 +178,7 @@ export default function ChatWidget() {
         aria-labelledby="chat-title"
         onClose={() => {
           setOpen(false);
-          // The launcher is hidden until React redraws it.
-          requestAnimationFrame(() => launcherRef.current?.focus());
+          giveBack();
         }}
         onKeyDown={(event) => {
           if (event.key === 'Escape') closeChat();
@@ -321,22 +312,5 @@ export default function ChatWidget() {
         </form>
       </dialog>
     </div>
-  );
-}
-
-function ChatIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-6 w-6 md:h-5 md:w-5 text-gold"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M4 5h16v11H11l-5 4v-4H4z" />
-    </svg>
   );
 }

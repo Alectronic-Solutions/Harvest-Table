@@ -15,6 +15,7 @@ import { CONTACT } from '@/data/restaurant';
 import DemoNotice from './DemoNotice';
 import { SITE_URL, asset, pageUrl } from '@/lib/basePath';
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
+import ThankYou from '@/components/ThankYou';
 
 // Display face for headings only.
 const cormorant = localFont({
@@ -110,7 +111,8 @@ export default function RootLayout({
           <Footer />
           <DemoNotice />
           <MobileReserveBar />
-          <ChatWidget />
+          <ThankYou />
+        <ChatWidget />
         </MotionProvider>
       </body>
     </html>

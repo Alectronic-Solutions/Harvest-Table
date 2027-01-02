@@ -116,7 +116,7 @@ export default function Footer() {
           </p>
 
           {/* Legal links */}
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6">
             <Link
               href="/privacy-policy"
               className="inline-flex min-h-12 items-center font-sans text-sm text-linen/80 transition-colors hover:text-gold"
@@ -135,6 +135,9 @@ export default function Footer() {
             >
               Accessibility
             </Link>
+            <button type="button" data-ask className="inline-flex min-h-12 items-center font-sans text-sm text-linen/80 transition-colors hover:text-gold">
+              Ask a question
+            </button>
           </div>
 
           {/* Centered back-to-top with ornament */}
@@ -157,7 +160,7 @@ export default function Footer() {
             </a>
           </p>
         </div>
-        <p className="mx-auto mt-4 max-w-content px-5 pb-20 text-center font-sans text-sm leading-relaxed text-linen/80 md:px-8 lg:pb-14 lg:pr-20 lg:text-left min-[1600px]:pb-0">
+        <p className="mx-auto mt-4 max-w-content px-5 pb-4 text-center font-sans text-sm leading-relaxed text-linen/80 md:px-8 lg:text-left">
           Room and table photos from Pexels, by Rachel Claire, Max Griss, Miguel Rivera, Matheus Bertelli, cottonbro studio, Efnan Yılmaz and Kampus Production.
         </p>
       </div>

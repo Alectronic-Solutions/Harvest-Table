@@ -9,7 +9,7 @@ import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { CONTACT, HOURS, PHONE_HREF } from '@/data/restaurant';
 import SetTable from '@/components/table/SetTable';
-import { useDemoForm } from '@/components/DemoModal';
+import { useDemoForm } from '@/components/useDemoForm';
 
 // ── Hero ──────────────────────────────────────────────────────────────────────
 
@@ -33,7 +33,7 @@ const INQUIRY_OPTIONS = [
 ];
 
 function InquiryForm() {
-  const { handleSubmit, modal } = useDemoForm();
+  const { handleSubmit } = useDemoForm();
   const params = useSearchParams();
   const rawInquiry = params.get('inquiry') ?? '';
 
@@ -48,12 +48,10 @@ function InquiryForm() {
 
   return (
     <div>
-      {modal}
       <p className="font-sans text-base font-medium text-gold-dark">Send a message</p>
       <div className="mt-3 mb-6 border-t border-fog/25" />
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
         <div>
           <label htmlFor="contact-name" className="block font-sans text-base font-medium text-fog-dark mb-2">
@@ -65,7 +63,7 @@ function InquiryForm() {
             name="name"
             required
             autoComplete="name"
-            className="w-full min-h-[48px] border-0 border-b border-fog/40 bg-transparent py-3 font-sans text-base text-ink focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark transition-colors md:text-sm"
+            className="w-full min-h-[48px] border-0 border-b border-fog-dark bg-transparent py-3 font-sans text-base text-ink focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark transition-colors md:text-sm"
           />
         </div>
 
@@ -80,7 +78,7 @@ function InquiryForm() {
             required
             autoComplete="email"
             inputMode="email"
-            className="w-full min-h-[48px] border-0 border-b border-fog/40 bg-transparent py-3 font-sans text-base text-ink focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark transition-colors md:text-sm"
+            className="w-full min-h-[48px] border-0 border-b border-fog-dark bg-transparent py-3 font-sans text-base text-ink focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark transition-colors md:text-sm"
           />
         </div>
 
@@ -92,7 +90,7 @@ function InquiryForm() {
             id="contact-inquiry-type"
             name="inquiry_type"
             defaultValue={defaultInquiry}
-            className="w-full min-h-[48px] border-0 border-b border-fog/40 bg-transparent py-3 text-left font-sans text-base text-ink focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark transition-colors md:text-sm appearance-none cursor-pointer"
+            className="w-full min-h-[48px] border-0 border-b border-fog-dark bg-transparent py-3 text-left font-sans text-base text-ink focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark transition-colors md:text-sm appearance-none cursor-pointer"
           >
             <option value="">Select one</option>
             {INQUIRY_OPTIONS.map((o) => (
@@ -112,7 +110,7 @@ function InquiryForm() {
             name="message"
             rows={5}
             required
-            className="w-full min-h-[48px] border-0 border-b border-fog/40 bg-transparent py-3 font-sans text-base text-ink focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark transition-colors md:text-sm resize-none"
+            className="w-full min-h-[48px] border-0 border-b border-fog-dark bg-transparent py-3 font-sans text-base text-ink focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold-dark transition-colors md:text-sm resize-none"
           />
         </div>
 
@@ -194,7 +192,7 @@ function ContactContent() {
             </div>
 
             <p className="mt-4 font-sans text-sm text-fog-dark">
-              Free street parking on Main after 5 pm. Public lot on Sacramento Street, two minutes on foot.
+              Free street parking on Harvest Lane after 5 pm. Public lot on Sacramento Street, two minutes on foot.
             </p>
           </div>
 

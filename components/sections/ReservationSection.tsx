@@ -9,7 +9,7 @@ import Image from 'next/image';
 import { asset } from '@/lib/basePath';
 import { useEffect, useRef, useState } from 'react';
 import { CONTACT, PHONE_HREF } from '@/data/restaurant';
-import { useDemoForm } from '@/components/DemoModal';
+import { useDemoForm } from '@/components/useDemoForm';
 import { todayISO, useTimeSlots } from '@/lib/useTimeSlots';
 
 // Chevron SVG used inside the custom select dropdowns.
@@ -36,13 +36,13 @@ function SelectChevron() {
 const labelClass = 'block font-sans text-base font-medium text-linen/85';
 
 const inputClass =
-  'mt-1 min-h-[48px] w-full border-b border-linen/30 bg-transparent py-3 font-sans text-base text-linen placeholder-linen/40 transition-colors duration-200 [color-scheme:dark] focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-forest';
+  'mt-1 min-h-[48px] w-full border-b border-linen/60 bg-transparent py-3 font-sans text-base text-linen placeholder-linen/75 transition-colors duration-200 [color-scheme:dark] focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-forest';
 
 const selectClass = `${inputClass} cursor-pointer appearance-none pr-6 disabled:cursor-not-allowed disabled:opacity-50`;
 
 export default function ReservationSection() {
   const { date, setDate, slots, closedNote, serviceLabel } = useTimeSlots();
-  const { handleSubmit, modal } = useDemoForm({ onReset: () => setDate('') });
+  const { handleSubmit } = useDemoForm({ onReset: () => setDate('') });
   const imageRef = useRef<HTMLDivElement>(null);
   // Set after mount so the static HTML and the first client render agree.
   const [minDate, setMinDate] = useState<string>();
@@ -74,10 +74,7 @@ export default function ReservationSection() {
             .
           </p>
 
-          {modal}
           <form onSubmit={handleSubmit} className="mt-8 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
-            {/* FormSubmit honeypot: real visitors never see or fill this. */}
-            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
             <div className="sm:col-span-2">
               <label htmlFor="home-name" className={labelClass}>Name</label>
