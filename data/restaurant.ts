@@ -9,16 +9,13 @@ export const CONTACT = {
   postalCode: "95240",
   city: "Lodi, CA 95240",
   phone: "(209) 555-0182",
-  email: "hello@harvesttable.com",
-  reservationsEmail: "reservations@harvesttable.com",
+  email: "hello@harvesttable.example",
+  reservationsEmail: "reservations@harvesttable.example",
 }
 
 /** Digits-only phone for tel: links. */
 export const PHONE_HREF = `tel:+1${CONTACT.phone.replace(/\D/g, "")}`
 
-// Deliberately not a real street address, points the map at Lodi generally.
-export const MAPS_URL = "https://maps.google.com/maps?q=Lodi+CA+95240"
-export const MAPS_EMBED_URL = `${MAPS_URL}&output=embed`
 
 // Approximate coordinates for downtown Lodi, used by the Restaurant schema.
 export const GEO = { latitude: 38.1341, longitude: -121.2722 }
@@ -26,9 +23,9 @@ export const GEO = { latitude: 38.1341, longitude: -121.2722 }
 export const PRICE_RANGE = "$$$"
 
 export const HOURS = [
-  { day: "Tuesday – Thursday", time: "5:00 pm – 9:00 pm" },
-  { day: "Friday – Saturday", time: "5:00 pm – 10:00 pm" },
-  { day: "Sunday", time: "10:00 am – 2:00 pm (Brunch)" },
+  { day: "Tuesday to Thursday", time: "5:00 pm to 9:00 pm" },
+  { day: "Friday to Saturday", time: "5:00 pm to 10:00 pm" },
+  { day: "Sunday", time: "10:00 am to 2:00 pm (Brunch)" },
   { day: "Monday", time: "Closed" },
 ]
 
@@ -109,10 +106,6 @@ export function openStatus(now: Date): string {
   return ""
 }
 
-export const SOCIAL = {
-  instagram: "https://instagram.com/harvesttablelodi",
-  facebook: "https://facebook.com/harvesttablelodi",
-}
 
 // ── Seasonality ──────────────────────────────────────────────────────────────
 // BUILD_DATE is inlined at build time by next.config.mjs so the server render
@@ -132,7 +125,7 @@ export function getSeason(date: Date): Season {
 export const BUILD_DATE = new Date(process.env.NEXT_PUBLIC_BUILD_DATE ?? Date.now())
 
 export const CURRENT_SEASON = `${getSeason(BUILD_DATE)} ${BUILD_DATE.getFullYear()}`
-export const SEASONAL_STRIP_TEXT = `${CURRENT_SEASON} · Menu changes with the harvest`
+export const SEASONAL_STRIP_TEXT = `${CURRENT_SEASON}. Menu changes with the harvest`
 
 /** e.g. "September 28, 2026" */
 export const MENU_UPDATED = BUILD_DATE.toLocaleDateString("en-US", {

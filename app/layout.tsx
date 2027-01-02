@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import dynamic from 'next/dynamic';
-import { Cormorant_Garamond, DM_Mono, DM_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
+import './reveal.css';
+import './lines.css';
+import './scroll.css';
 import SeasonalStrip from '@/components/SeasonalStrip';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import ScrollProgress from '@/components/ScrollProgress';
-import GrainOverlay from '@/components/GrainOverlay';
 import PageTransition from '@/components/PageTransition';
 import MotionProvider from '@/components/MotionProvider';
 import ChatWidget from '@/components/ChatWidget';
@@ -14,34 +14,28 @@ import MobileReserveBar from '@/components/MobileReserveBar';
 import { CONTACT } from '@/data/restaurant';
 import DemoNotice from './DemoNotice';
 import { SITE_URL, asset, pageUrl } from '@/lib/basePath';
-
-// Custom cursor is a purely decorative, client-only effect that runs a
-// persistent rAF loop. Keep it out of the critical initial bundle.
-const CustomCursor = dynamic(() => import('@/components/CustomCursor'), { ssr: false });
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
+import ThankYou from '@/components/ThankYou';
 
 // Display face for headings only.
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '600'],
-  style: ['normal', 'italic'],
+const cormorant = localFont({
+  src: [
+    { path: './fonts/cormorant-garamond.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-cormorant',
   display: 'swap',
-});
-
-// Mono for prices, labels, and seasonal indicators only.
-const dmMono = DM_Mono({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-dm-mono',
-  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 });
 
 // Body face for all UI and paragraph text.
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const dmSans = localFont({
+  src: [
+    { path: './fonts/dm-sans.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/dm-sans.woff2', weight: '500', style: 'normal' },
+  ],
   variable: '--font-dm-sans',
   display: 'swap',
+  adjustFontFallback: 'Arial',
 });
 
 const DEFAULT_TITLE = 'Harvest Table | Farm-to-Table Restaurant in Lodi, CA';
@@ -99,16 +93,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${dmMono.variable} ${dmSans.variable}`}
-    >
+      className={`${cormorant.variable} ${dmSans.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
+      </head>
       <body id="top">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+        <SampleBar />
         <MotionProvider>
-          <CustomCursor />
-          <GrainOverlay />
-          <ScrollProgress />
           <SeasonalStrip />
           <Navbar />
           <PageTransition>
@@ -117,7 +111,8 @@ export default function RootLayout({
           <Footer />
           <DemoNotice />
           <MobileReserveBar />
-          <ChatWidget />
+          <ThankYou />
+        <ChatWidget />
         </MotionProvider>
       </body>
     </html>

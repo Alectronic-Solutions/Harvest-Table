@@ -39,7 +39,7 @@ jobs:
         run: npm ci
 
       - name: Build with Next.js
-        run: npx --no-install next build
+        run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /Harvest-Table
 

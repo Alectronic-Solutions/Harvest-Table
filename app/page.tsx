@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { pageUrl } from '@/lib/basePath';
 import { pageOpenGraph } from '@/lib/metadata';
-import Hero from '@/components/sections/Hero';
-import PhilosophyStrip from '@/components/sections/PhilosophyStrip';
+import LongTable from '@/components/table/LongTable';
+import { OpeningVideo } from '@/components/table/OpeningVideo';
+import { ButtonLink } from '@/components/ui/Button';
 import VisitStrip from '@/components/sections/VisitStrip';
 
 // Below-the-fold sections: still server-rendered into the static HTML (so
@@ -14,7 +15,6 @@ const Farmers = dynamic(() => import('@/components/sections/Farmers'));
 const ReservationSection = dynamic(() => import('@/components/sections/ReservationSection'));
 const TheSpace = dynamic(() => import('@/components/sections/TheSpace'));
 const PrivateDining = dynamic(() => import('@/components/sections/PrivateDining'));
-const GuestReviews = dynamic(() => import('@/components/sections/GuestReviews'));
 
 // The home page uses the layout's default title (no template suffix).
 const title = 'Harvest Table | Farm-to-Table Restaurant in Lodi, CA';
@@ -31,11 +31,26 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <PhilosophyStrip />
+      <section aria-labelledby="hero-heading" className="opening">
+        <OpeningVideo />
+        <div className="opening-words">
+          <h1 id="hero-heading" className="font-display text-[4rem] font-semibold leading-[0.92] text-linen sm:text-8xl lg:text-[8.5rem]">
+            Pull up a chair
+          </h1>
+          <p className="mx-auto mt-5 max-w-lg font-sans text-lg leading-relaxed text-linen md:text-xl">
+            Dinner in downtown Lodi, Tuesday to Saturday, and brunch on Sunday. The menu changes when the fields do.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <ButtonLink href="/reservations" tone="dark">Reserve a table</ButtonLink>
+            <ButtonLink href="/menu" variant="outline" tone="dark">See the menu</ButtonLink>
+          </div>
+        </div>
+      </section>
+      <div className="follow">
+        <LongTable />
+      </div>
       <MenuPreview />
       <Farmers />
-      <GuestReviews />
       <ReservationSection />
       <TheSpace />
       <PrivateDining />

@@ -9,7 +9,7 @@ const FOCUSABLE =
  * allowed so a dialog can include a toggle button that lives outside it
  * (e.g. the navbar hamburger that closes the mobile menu).
  */
-export function useFocusTrap(containers: RefObject<HTMLElement>[], active: boolean) {
+export function useFocusTrap(containers: RefObject<HTMLElement | null>[], active: boolean) {
   useEffect(() => {
     if (!active) return;
 

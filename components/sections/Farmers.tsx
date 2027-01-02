@@ -1,124 +1,34 @@
-'use client';
-
-// One job: introduce the three primary farm partners. Editorial card layout --
-// no borders, no shadows, no rounded corners. Portrait images with per-card
-// parallax (disabled on mobile). Atmosphere only, no links on cards.
-
+// One job: introduce one farmer properly, then point to the rest.
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef } from 'react';
-import { m, useScroll, useTransform } from 'framer-motion';
-import { useIsDesktop } from '@/lib/useIsDesktop';
 import { asset } from '@/lib/basePath';
-import { FEATURED_FARMERS, FARMERS, type Farmer } from '@/data/farmers';
+import css from './alive.module.css';
+import { FEATURED_FARMERS, FARMERS } from '@/data/farmers';
 
-// First three core partners, each showing up to three crops.
-const HOME_FARMERS = FEATURED_FARMERS.slice(0, 3);
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.15 } },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
-};
-
-function FarmerCard({ farmer }: { farmer: Farmer }) {
-  const isDesktop = useIsDesktop();
-  const ref = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-
-  // Per-card parallax: image drifts up 30px as the card scrolls through view.
-  // Disabled on mobile by zeroing the output.
-  const rawY = useTransform(scrollYProgress, [0, 1], ['0px', '-30px']);
-  const imageY = useTransform(rawY, (v) => (isDesktop ? v : '0px'));
-
-  return (
-    <m.article ref={ref} variants={cardVariants}>
-      {/* Portrait image: fixed height on mobile so cards don't dominate the scroll,
-          natural 3/4 ratio on desktop where they sit side by side. */}
-      <div className="relative h-[320px] overflow-hidden md:h-auto md:aspect-[3/4]">
-        <m.div style={{ y: imageY }} className="absolute inset-0 scale-110">
-          <Image
-            src={asset(farmer.image ?? '')}
-            alt={`${farmer.name} of ${farmer.farm}`}
-            fill
-            className="object-cover object-top"
-            sizes="(min-width: 1024px) 400px, (min-width: 768px) 33vw, 100vw"
-          />
-        </m.div>
-      </div>
-
-      <div className="mt-6 text-left">
-        <h3 className="font-display text-2xl font-semibold text-forest">
-          {farmer.farm}
-        </h3>
-        <p className="mt-1 font-sans text-sm text-fog-dark">{farmer.name}</p>
-        <p className="mt-2 font-mono text-label uppercase tracking-label text-fog-dark">
-          {farmer.location} · {farmer.distanceMiles} miles
-        </p>
-
-        <div className="mt-3 flex flex-wrap gap-2">
-          {farmer.grows.slice(0, 3).map((item) => (
-            <span
-              key={item}
-              className="rounded-sm border border-fog/40 px-2 py-0.5 font-sans text-sm text-fog-dark"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-
-        <p className="mt-3 font-sans text-sm text-fog-dark">Partners since {farmer.partnerSince}</p>
-      </div>
-    </m.article>
-  );
-}
+const [lead, ...others] = FEATURED_FARMERS;
 
 export default function Farmers() {
   return (
-    <section aria-labelledby="farmers-heading" className="bg-linen py-16 md:py-24">
-      <div className="mx-auto max-w-content px-5 md:px-8">
-        {/* Section header */}
-        <div className="mb-10 text-left md:mb-12">
-          <h2 id="farmers-heading" className="font-display text-4xl font-semibold text-forest md:text-5xl">
-            Meet our farmers
-          </h2>
-          <p className="mt-4 max-w-xl font-sans text-base text-fog-dark">
-            We visit every farm before we put it on the menu. These are the
-            people who make this food possible.
-          </p>
+    <section aria-labelledby="farmers-heading" className="bg-paper py-16 md:py-28">
+      <div className="mx-auto grid max-w-content gap-10 px-5 md:grid-cols-[1fr_1.1fr] md:gap-20 md:px-8">
+        <div className={`${css.frame} relative aspect-[4/5]`}>
+          <Image src={asset(lead.image ?? '')} alt={`${lead.name} of ${lead.farm}`} fill className="object-cover object-top" sizes="(min-width: 768px) 45vw, 100vw" />
         </div>
-
-        {/* Cards */}
-        <m.div
-          className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-        >
-          {HOME_FARMERS.map((farmer, i) => (
-            <div key={farmer.id} className={i >= 2 ? 'hidden md:block' : undefined}>
-              <FarmerCard farmer={farmer} />
-            </div>
-          ))}
-        </m.div>
-
-        {/* See more link */}
-        <div className="mt-12 text-left">
-          <Link
-            href="/farmers"
-            className="inline-flex min-h-[48px] items-center font-sans text-sm font-medium text-ember underline underline-offset-4 hover:opacity-80"
-          >
-            Meet all {FARMERS.length} of our farm partners &rarr;
-          </Link>
+        <div className="flex flex-col justify-center">
+          <h2 id="farmers-heading" className="font-display text-5xl font-semibold leading-none text-forest md:text-7xl">Tom was our first phone call</h2>
+          <p className="mt-6 max-w-lg font-sans text-base leading-relaxed text-ink md:text-lg">{lead.story}</p>
+          <ul className="mt-10">
+            {others.map((f) => (
+              <li key={f.id} className="py-3">
+                <Link href={`/farmers/#${f.id}`} className="flex items-baseline justify-between gap-6 text-forest hover:underline hover:underline-offset-4">
+                  <span className="font-display text-2xl font-semibold leading-tight">{f.farm}</span>
+                  <span className="whitespace-nowrap font-sans text-base">{f.distanceMiles} miles</span>
+                </Link>
+                <span className={css.road} style={{ '--miles': f.distanceMiles } as React.CSSProperties} aria-hidden="true"><i /><b /></span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/farmers" className="mt-4 inline-flex min-h-12 items-center self-start font-sans text-base font-semibold text-ember underline underline-offset-4">Meet all {FARMERS.length} farms and makers</Link>
         </div>
       </div>
     </section>

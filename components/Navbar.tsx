@@ -14,6 +14,7 @@ import { AnimatePresence, m } from 'framer-motion';
 import { asset } from '@/lib/basePath';
 import { CONTACT, PHONE_HREF } from '@/data/restaurant';
 import { useFocusTrap } from '@/lib/useFocusTrap';
+import { useInertBehind } from '@/components/useInertBehind';
 
 const LINKS = [
   { label: 'Menu', href: '/menu' },
@@ -34,6 +35,7 @@ export default function Navbar() {
   const dialogRef = useRef<HTMLDivElement>(null);
   // Keep Tab inside the open menu (plus the hamburger, which closes it).
   useFocusTrap([menuButtonRef, dialogRef], menuOpen);
+  useInertBehind(menuOpen, () => [menuButtonRef.current?.closest('header'), dialogRef.current]);
   const pathname = usePathname();
   const isActive = (href: string) => pathname?.replace(/\/$/, '').endsWith(href) ?? false;
 
@@ -143,7 +145,11 @@ export default function Navbar() {
             type="button"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
+            onClick={(e) => {
+              // The bars above the header may still be showing, so the menu starts at the header's real bottom edge.
+              document.documentElement.style.setProperty('--menu-top', `${e.currentTarget.closest('header')?.getBoundingClientRect().bottom ?? 0}px`);
+              setMenuOpen((v) => !v);
+            }}
             className="-mr-2 flex h-12 w-12 items-center justify-center lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-linen"
           >
             <span className="relative block h-[14px] w-6">
@@ -163,7 +169,7 @@ export default function Navbar() {
             href="/reservations"
             className="hidden rounded-full bg-gold px-5 py-2.5 font-sans text-base font-semibold text-forest transition-all duration-300 hover:scale-[1.02] hover:opacity-90 lg:inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-linen"
           >
-            Reserve a Table
+            Reserve a table
           </Link>
         </div>
       </nav>
@@ -177,14 +183,13 @@ export default function Navbar() {
           {menuOpen && (
             <m.div
               ref={dialogRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Mobile navigation"
+              role="navigation"
+              aria-label="Mobile"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="fixed inset-0 top-16 z-40 flex flex-col bg-forest pb-10 pt-8 shadow-[0_24px_60px_rgba(0,0,0,0.35)] md:top-20 lg:hidden"
+              className="fixed inset-0 top-[var(--menu-top,4rem)] z-40 flex flex-col bg-forest pb-10 pt-8 shadow-[0_24px_60px_rgba(0,0,0,0.35)] lg:hidden"
             >
               <ul className="flex flex-1 flex-col justify-center gap-1 px-8">
                 {LINKS.map((link, i) => (
@@ -195,7 +200,7 @@ export default function Navbar() {
                     transition={{ delay: 0.04 * i + 0.1, duration: 0.3, ease: 'easeOut' }}
                     className="flex items-baseline gap-4 border-b border-linen/10 py-4 first:pt-0"
                   >
-                    <span className="font-mono text-label text-gold">
+                    <span className="font-sans text-sm text-gold">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <Link
@@ -219,12 +224,12 @@ export default function Navbar() {
                   onClick={() => setMenuOpen(false)}
                   className="flex h-14 items-center justify-center rounded-full bg-gold font-sans text-base font-semibold text-forest transition-transform duration-200 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
                 >
-                  Reserve a Table
+                  Reserve a table
                 </Link>
                 <a
                   href={PHONE_HREF}
                   onClick={() => setMenuOpen(false)}
-                  className="mt-2 flex min-h-[48px] items-center justify-center font-mono text-label tracking-wide text-linen/85 transition-colors duration-200 hover:text-gold focus:outline-none focus-visible:text-gold"
+                  className="mt-2 flex min-h-[48px] items-center justify-center font-sans text-sm tracking-wide text-linen/85 transition-colors duration-200 hover:text-gold focus:outline-none focus-visible:text-gold"
                 >
                   {CONTACT.phone}
                 </a>

@@ -127,7 +127,7 @@ export const FARMERS: Farmer[] = [
     distanceMiles: 42,
     grows: ["White sturgeon"],
     partnerSince: 2022,
-    story: "Sustainably farmed California white sturgeon raised in cold, recirculating river water.",
+    story: "California white sturgeon, raised in cold river water that is filtered and used again.",
     featured: false,
   },
   {

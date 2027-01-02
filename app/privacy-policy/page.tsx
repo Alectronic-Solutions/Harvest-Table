@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-screen bg-linen">
       <div className="mx-auto max-w-3xl px-5 py-12 md:px-8 md:py-16">
         <h1 className="font-display text-4xl font-semibold text-forest md:text-5xl">Privacy Policy</h1>
-        <p className="mt-2 font-mono text-label text-gold-dark">
+        <p className="mt-2 font-sans text-sm text-gold-dark">
           Last updated: <time dateTime={BUILD_DATE.toISOString().slice(0, 10)}>{SITE_UPDATED}</time>
         </p>
 
@@ -44,18 +44,10 @@ export default function PrivacyPolicyPage() {
             <h2 className="font-display text-2xl font-semibold text-forest">3. Information Sharing</h2>
             <p className="mt-2">
               We do not sell, trade, or rent your personal information to third parties.
-              We share it only with the service providers that help us run the website and
-              the restaurant:
+              This is a sample website, so its forms do not send or save what you type. Two
+              companies help run it:
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>
-                <strong className="font-medium text-forest">FormSubmit</strong> delivers reservation,
-                contact, and newsletter form submissions to our inbox.
-              </li>
-              <li>
-                <strong className="font-medium text-forest">Google Maps</strong> powers the embedded
-                map on our home and contact pages. Google may set its own cookies when the map loads.
-              </li>
               <li>
                 <strong className="font-medium text-forest">Cloudflare</strong> runs the AI model
                 that answers questions in the chat. We do not save chat conversations. To prevent

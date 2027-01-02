@@ -7,35 +7,23 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { m } from 'framer-motion';
 import { asset } from '@/lib/basePath';
 import {
   DIETARY_LABELS,
   type MenuSection as MenuSectionType,
-  type DietaryFlag,
+  type MenuItem,
 } from '@/data/menu';
 
-function DietaryBadge({ flag }: { flag: DietaryFlag }) {
-  return (
-    <span
-      title={DIETARY_LABELS[flag]}
-      className="rounded-full border border-fog/40 px-1.5 py-0.5 font-mono text-label text-fog-dark"
-    >
-      <span aria-hidden>{flag}</span>
-      <span className="sr-only">{DIETARY_LABELS[flag]}</span>
-    </span>
-  );
+// "Vegan, gluten-free, only this season"
+function tags(item: MenuItem) {
+  const words = (item.dietaryFlags ?? []).map((f) => DIETARY_LABELS[f].toLowerCase());
+  if (item.seasonal) words.push('only this season');
+  const text = words.join(', ');
+  return text && text[0].toUpperCase() + text.slice(1);
 }
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-};
 
-const rowVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-};
+
 
 interface Props {
   section: MenuSectionType;
@@ -50,7 +38,7 @@ export default function MenuSection({ section, isEven }: Props) {
     <section
       id={section.id}
       aria-labelledby={headingId}
-      className={`scroll-mt-[calc(var(--nav-height)+52px)] px-5 py-16 md:px-8 md:py-20 ${isEven ? 'blend-top-linen bg-linen' : 'blend-top-paper bg-paper'}`}
+      className={`-scroll-mt-4 px-5 py-16 md:px-8 md:py-20 ${isEven ? 'bg-linen' : 'bg-paper'}`}
     >
       <div className="mx-auto max-w-3xl">
         {/* Banner photo */}
@@ -75,18 +63,17 @@ export default function MenuSection({ section, isEven }: Props) {
           <div className="flex-1 border-t border-fog/25" />
         </div>
 
+        {section.items.length === 0 && (
+          <p className="font-sans text-lg text-fog-dark">Nothing here is marked for that tonight. Most dishes can be changed if you tell us when you reserve.</p>
+        )}
+
         {/* Item list */}
-        <m.ul
+        <ul
           className="divide-y divide-fog/15"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-40px' }}
         >
           {section.items.map((item) => (
-            <m.li
+            <li
               key={item.name}
-              variants={rowVariants}
               className="print-avoid-break group -mx-3 rounded-sm px-3 py-6 transition-colors duration-200 hover:bg-forest/[0.04] md:py-7"
             >
               {/* Desktop: 12-col grid. Mobile: flex column. */}
@@ -100,32 +87,13 @@ export default function MenuSection({ section, isEven }: Props) {
                     </h3>
                     {/* Price + dietary badges grouped together on mobile */}
                     <span className="flex shrink-0 items-center gap-1.5 md:hidden">
-                      {item.dietaryFlags?.map((flag) => (
-                        <DietaryBadge key={flag} flag={flag} />
-                      ))}
-                      <span className="font-mono text-base text-ember">{item.price}</span>
+                      <span className="font-sans text-base text-ember">{item.price}</span>
                     </span>
                   </div>
-                  {/* Seasonal + dietary badges: desktop, next to the name */}
-                  <div className="mt-1 hidden items-center gap-2 md:flex">
-                    {item.seasonal && (
-                      <span className="rounded-full bg-gold px-2 py-0.5 font-mono text-label text-forest">
-                        Seasonal
-                      </span>
-                    )}
-                    {item.dietaryFlags?.map((flag) => (
-                      <DietaryBadge key={flag} flag={flag} />
-                    ))}
-                  </div>
-                  {/* Seasonal badge: mobile, below name */}
-                  {item.seasonal && (
-                    <span className="mt-1 inline-block rounded-full bg-gold px-2 py-0.5 font-mono text-label text-forest md:hidden">
-                      Seasonal
-                    </span>
-                  )}
                   <p className="mt-2 max-w-prose font-sans text-base leading-relaxed text-fog-dark">
                     {item.description}
                   </p>
+                  {tags(item) && <p className="mt-2 font-sans text-sm text-fog-dark">{tags(item)}</p>}
                   {/* Farm source: visible below description on mobile */}
                   <p className="mt-3 font-sans text-base font-medium text-forest md:hidden">
                     <Link href={farmHref(item.farmId)} className="inline-flex min-h-12 items-center underline decoration-fog/40 underline-offset-4 hover:text-ember">
@@ -138,26 +106,26 @@ export default function MenuSection({ section, isEven }: Props) {
                 <div className="hidden md:col-span-3 md:block">
                   <Link
                     href={farmHref(item.farmId)}
-                    className="link-underline font-mono text-label leading-relaxed text-fog-dark hover:text-forest"
+                    className="link-underline font-sans text-sm leading-relaxed text-fog-dark hover:text-forest"
                   >
                     {item.farmSource}
                   </Link>
-                  <p className="font-mono text-label text-fog-dark">
+                  <p className="font-sans text-sm text-fog-dark">
                     {item.farmLocation}
                   </p>
                 </div>
 
                 {/* Price: col 11-12, right-aligned (desktop) */}
                 <div className="hidden md:col-span-2 md:block md:text-right">
-                  <span className="font-mono text-base text-ember">
+                  <span className="font-sans text-base text-ember">
                     {item.price}
                   </span>
                 </div>
 
               </div>
-            </m.li>
+            </li>
           ))}
-        </m.ul>
+        </ul>
       </div>
     </section>
   );
